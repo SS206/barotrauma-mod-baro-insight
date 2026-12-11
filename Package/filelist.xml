@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<contentpackage name="Item Insight" modversion="1.0.0" gameversion="1.15.34.1" corepackage="false">
+  <PluginInfo file="%ModDir%/PluginInfo.xml" />
+  <Text file="%ModDir%/Texts/iteminfo.en.xml" />
+  <Text file="%ModDir%/Texts/iteminfo.zh.xml" />
+</contentpackage>

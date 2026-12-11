@@ -1,0 +1,814 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="English" nowhitespace="false" translatedname="English">
+
+  <iteminfo.setting.enabled>Show item details</iteminfo.setting.enabled>
+  <iteminfo.setting.enabled.tooltip>Append hidden properties and status effects to item tooltips.</iteminfo.setting.enabled.tooltip>
+  <iteminfo.setting.modding>Modding info</iteminfo.setting.modding>
+  <iteminfo.setting.modding.tooltip>Also list raw component properties, tags and status effect triggers, for mod authors troubleshooting a config.</iteminfo.setting.modding.tooltip>
+  <iteminfo.setting.deduplicate>Hide duplicate lines</iteminfo.setting.deduplicate>
+  <iteminfo.setting.deduplicate.tooltip>Skip lines that the vanilla tooltip already shows.</iteminfo.setting.deduplicate.tooltip>
+
+  <iteminfo.section.effects>Effects</iteminfo.section.effects>
+  <iteminfo.section.basic>Stats</iteminfo.section.basic>
+  <iteminfo.section.ammo>Ammo</iteminfo.section.ammo>
+  <iteminfo.section.crafting>Fabrication</iteminfo.section.crafting>
+  <iteminfo.section.requirements>Requirements</iteminfo.section.requirements>
+  <iteminfo.section.properties>Properties</iteminfo.section.properties>
+  <iteminfo.section.details>Details</iteminfo.section.details>
+
+  <iteminfo.affliction.damage>Physical damage</iteminfo.affliction.damage>
+  <iteminfo.field.projectile>Projectile</iteminfo.field.projectile>
+  <iteminfo.field.weapon>Weapon</iteminfo.field.weapon>
+  <iteminfo.field.loadedammo>Loaded</iteminfo.field.loadedammo>
+  <iteminfo.field.acceptedammo>Accepts ammo</iteminfo.field.acceptedammo>
+  <iteminfo.field.ammocount>Ammo capacity</iteminfo.field.ammocount>
+  <iteminfo.field.effect>Effect</iteminfo.field.effect>
+  <iteminfo.field.heal>Heals</iteminfo.field.heal>
+  <iteminfo.field.bonus>Buff</iteminfo.field.bonus>
+  <iteminfo.field.sideeffect>Side effects</iteminfo.field.sideeffect>
+  <iteminfo.format.multistage>[count] rolls</iteminfo.format.multistage>
+  <iteminfo.field.unlock>Unlocks</iteminfo.field.unlock>
+  <iteminfo.field.explosion>Explosion</iteminfo.field.explosion>
+  <iteminfo.field.radius>Radius</iteminfo.field.radius>
+  <iteminfo.field.treats>Treats</iteminfo.field.treats>
+  <iteminfo.field.recoil>Recoil</iteminfo.field.recoil>
+  <iteminfo.field.firerange>Range</iteminfo.field.firerange>
+  <iteminfo.field.penetration>Penetration</iteminfo.field.penetration>
+  <iteminfo.field.hits>Hits</iteminfo.field.hits>
+  <iteminfo.field.structuredamage>Structure damage</iteminfo.field.structuredamage>
+  <iteminfo.field.itemdamage>Item damage</iteminfo.field.itemdamage>
+  <iteminfo.field.force>Knockback</iteminfo.field.force>
+  <iteminfo.field.severchance>Sever chance</iteminfo.field.severchance>
+  <iteminfo.field.condition>Condition</iteminfo.field.condition>
+  <iteminfo.field.oxygen>Oxygen</iteminfo.field.oxygen>
+  <iteminfo.field.speed>Move speed</iteminfo.field.speed>
+  <iteminfo.field.health>Max health</iteminfo.field.health>
+  <iteminfo.field.pressure>Pressure</iteminfo.field.pressure>
+  <iteminfo.field.skillreq>Skill requirement</iteminfo.field.skillreq>
+  <iteminfo.field.reload>Fire interval</iteminfo.field.reload>
+  <iteminfo.field.charge>Charge</iteminfo.field.charge>
+  <iteminfo.field.voltage>Voltage</iteminfo.field.voltage>
+  <iteminfo.field.closingspeed>Closing speed</iteminfo.field.closingspeed>
+  <iteminfo.field.obstructvision>Vision obstruction</iteminfo.field.obstructvision>
+
+  <iteminfo.field.interval>Fire interval</iteminfo.field.interval>
+  <iteminfo.field.intervalnoskill>Interval at 0 skill</iteminfo.field.intervalnoskill>
+  <iteminfo.field.shotsperburst>Shots per burst</iteminfo.field.shotsperburst>
+  <iteminfo.field.burstdelay>Burst delay</iteminfo.field.burstdelay>
+  <iteminfo.field.projectiles>Projectiles</iteminfo.field.projectiles>
+  <iteminfo.field.damagemodifier>Damage multiplier</iteminfo.field.damagemodifier>
+  <iteminfo.field.spread>Spread</iteminfo.field.spread>
+  <iteminfo.field.spreadunskilled>Spread when unskilled</iteminfo.field.spreadunskilled>
+  <iteminfo.field.chargetime>Charge time</iteminfo.field.chargetime>
+  <iteminfo.field.reloadskill>Reload skill</iteminfo.field.reloadskill>
+  <iteminfo.field.dualwieldreload>Dual wield reload penalty</iteminfo.field.dualwieldreload>
+  <iteminfo.field.dualwieldspread>Dual wield spread penalty</iteminfo.field.dualwieldspread>
+  <iteminfo.field.airange>AI range</iteminfo.field.airange>
+  <iteminfo.field.aimtolerance>Aim tolerance</iteminfo.field.aimtolerance>
+  <iteminfo.field.turnspeed>Turn speed</iteminfo.field.turnspeed>
+  <iteminfo.field.powerusage>Power usage</iteminfo.field.powerusage>
+
+  <iteminfo.field.maxtargets>Max targets</iteminfo.field.maxtargets>
+  <iteminfo.field.maxwalls>Max walls</iteminfo.field.maxwalls>
+  <iteminfo.field.lifetime>Lifetime</iteminfo.field.lifetime>
+  <iteminfo.field.sticks>Sticks</iteminfo.field.sticks>
+  <iteminfo.field.range>Range</iteminfo.field.range>
+  <iteminfo.field.throwforce>Throw force</iteminfo.field.throwforce>
+
+  <iteminfo.field.batterycapacity>Battery capacity</iteminfo.field.batterycapacity>
+  <iteminfo.field.maxoutput>Max output</iteminfo.field.maxoutput>
+  <iteminfo.field.defense>Defense</iteminfo.field.defense>
+  <iteminfo.field.coverage>Coverage</iteminfo.field.coverage>
+  <iteminfo.coverage.fullbody>Full body</iteminfo.coverage.fullbody>
+  <iteminfo.coverage.head>Head</iteminfo.coverage.head>
+  <iteminfo.coverage.torso>Torso</iteminfo.coverage.torso>
+  <iteminfo.coverage.waist>Waist</iteminfo.coverage.waist>
+  <iteminfo.coverage.arms>Arms</iteminfo.coverage.arms>
+  <iteminfo.coverage.leftarm>Left arm</iteminfo.coverage.leftarm>
+  <iteminfo.coverage.rightarm>Right arm</iteminfo.coverage.rightarm>
+  <iteminfo.coverage.hands>Hands</iteminfo.coverage.hands>
+  <iteminfo.coverage.lefthand>Left hand</iteminfo.coverage.lefthand>
+  <iteminfo.coverage.righthand>Right hand</iteminfo.coverage.righthand>
+  <iteminfo.coverage.legs>Legs</iteminfo.coverage.legs>
+  <iteminfo.coverage.leftleg>Left leg</iteminfo.coverage.leftleg>
+  <iteminfo.coverage.rightleg>Right leg</iteminfo.coverage.rightleg>
+  <iteminfo.coverage.feet>Feet</iteminfo.coverage.feet>
+  <iteminfo.coverage.leftfoot>Left foot</iteminfo.coverage.leftfoot>
+  <iteminfo.coverage.rightfoot>Right foot</iteminfo.coverage.rightfoot>
+  <iteminfo.field.pressureprotection>Pressure protection</iteminfo.field.pressureprotection>
+  <iteminfo.field.skillbonus>Skill bonus</iteminfo.field.skillbonus>
+  <iteminfo.field.lightrange>Light range</iteminfo.field.lightrange>
+  <iteminfo.field.thrust>Thrust</iteminfo.field.thrust>
+  <iteminfo.field.pumpflow>Pump flow</iteminfo.field.pumpflow>
+  <iteminfo.field.repairthreshold>Repair threshold</iteminfo.field.repairthreshold>
+  <iteminfo.field.deterioration>Deterioration</iteminfo.field.deterioration>
+
+  <iteminfo.field.fabricator>Fabricator</iteminfo.field.fabricator>
+  <iteminfo.field.requiredskill>Skill</iteminfo.field.requiredskill>
+  <iteminfo.field.requiredmaterial>Materials</iteminfo.field.requiredmaterial>
+  <iteminfo.field.requireditem>Requires</iteminfo.field.requireditem>
+  <iteminfo.field.deconstruct>Deconstructs into</iteminfo.field.deconstruct>
+  <iteminfo.field.deconstructsource>Deconstructs from</iteminfo.field.deconstructsource>
+
+  <iteminfo.field.tags>Tags</iteminfo.field.tags>
+  <iteminfo.field.category>Category</iteminfo.field.category>
+  <iteminfo.field.stacksize>Stack</iteminfo.field.stacksize>
+  <iteminfo.field.price>Price</iteminfo.field.price>
+  <iteminfo.field.identifier>Identifier</iteminfo.field.identifier>
+
+  <iteminfo.anyfabricator>Fabricator</iteminfo.anyfabricator>
+  <iteminfo.separator>: </iteminfo.separator>
+  <iteminfo.morelines>(+[count] more, see iteminfo.dump)</iteminfo.morelines>
+  <iteminfo.value.yes>yes</iteminfo.value.yes>
+  <iteminfo.value.no>no</iteminfo.value.no>
+
+  <iteminfo.action.always>continuously</iteminfo.action.always>
+  <iteminfo.action.onpicked>on pickup</iteminfo.action.onpicked>
+  <iteminfo.action.onuse>on use</iteminfo.action.onuse>
+  <iteminfo.action.onsecondaryuse>on secondary use</iteminfo.action.onsecondaryuse>
+  <iteminfo.action.onwearing>while worn</iteminfo.action.onwearing>
+  <iteminfo.action.oncontaining>while containing</iteminfo.action.oncontaining>
+  <iteminfo.action.oncontained>while carried</iteminfo.action.oncontained>
+  <iteminfo.action.onnotcontained>while not carried</iteminfo.action.onnotcontained>
+  <iteminfo.action.onactive>while active</iteminfo.action.onactive>
+  <iteminfo.action.onsuccess>on success</iteminfo.action.onsuccess>
+  <iteminfo.action.onfailure>on failure</iteminfo.action.onfailure>
+  <iteminfo.action.onbroken>when broken</iteminfo.action.onbroken>
+  <iteminfo.action.onfire>in fire</iteminfo.action.onfire>
+  <iteminfo.action.inwater>underwater</iteminfo.action.inwater>
+  <iteminfo.action.notinwater>out of water</iteminfo.action.notinwater>
+  <iteminfo.action.onimpact>on impact</iteminfo.action.onimpact>
+  <iteminfo.action.oneating>while eating</iteminfo.action.oneating>
+  <iteminfo.action.ondamaged>when damaged</iteminfo.action.ondamaged>
+  <iteminfo.action.onsevered>on severing</iteminfo.action.onsevered>
+  <iteminfo.action.onproducespawned>on producing a spawn</iteminfo.action.onproducespawned>
+  <iteminfo.action.onopen>on open</iteminfo.action.onopen>
+  <iteminfo.action.onclose>on close</iteminfo.action.onclose>
+  <iteminfo.action.onspawn>on spawn</iteminfo.action.onspawn>
+  <iteminfo.action.onability>on ability</iteminfo.action.onability>
+  <iteminfo.action.oninserted>when inserted</iteminfo.action.oninserted>
+  <iteminfo.action.onremoved>when removed</iteminfo.action.onremoved>
+  <iteminfo.action.ondeconstructing>while deconstructing</iteminfo.action.ondeconstructing>
+  <iteminfo.action.ondeconstructed>on deconstructed</iteminfo.action.ondeconstructed>
+  <iteminfo.action.ontreatment>on treatment</iteminfo.action.ontreatment>
+  <iteminfo.action.onequippedasprosthetic>when equipped as prosthetic</iteminfo.action.onequippedasprosthetic>
+  <iteminfo.action.onlatched>when latched</iteminfo.action.onlatched>
+  <iteminfo.action.undefined>undefined</iteminfo.action.undefined>
+
+  <iteminfo.relation.contained>Contained</iteminfo.relation.contained>
+  <iteminfo.relation.equipped>Equipped</iteminfo.relation.equipped>
+  <iteminfo.relation.picked>Held</iteminfo.relation.picked>
+  <iteminfo.relation.container>Inside</iteminfo.relation.container>
+  <iteminfo.relation.invalid>Invalid</iteminfo.relation.invalid>
+  <iteminfo.relation.none>Other</iteminfo.relation.none>
+
+  <iteminfo.category.medical>Medical</iteminfo.category.medical>
+  <iteminfo.category.weapon>Weapon</iteminfo.category.weapon>
+  <iteminfo.category.diving>Diving</iteminfo.category.diving>
+  <iteminfo.category.equipment>Equipment</iteminfo.category.equipment>
+  <iteminfo.category.fuel>Fuel</iteminfo.category.fuel>
+  <iteminfo.category.electrical>Electrical</iteminfo.category.electrical>
+  <iteminfo.category.material>Material</iteminfo.category.material>
+  <iteminfo.category.machine>Machine</iteminfo.category.machine>
+  <iteminfo.category.alien>Alien</iteminfo.category.alien>
+  <iteminfo.category.structure>Structure</iteminfo.category.structure>
+  <iteminfo.category.decorative>Decorative</iteminfo.category.decorative>
+  <iteminfo.category.wrecked>Wrecked</iteminfo.category.wrecked>
+  <iteminfo.category.itemassembly>Assembly</iteminfo.category.itemassembly>
+  <iteminfo.category.legacy>Legacy</iteminfo.category.legacy>
+  <iteminfo.category.misc>Misc</iteminfo.category.misc>
+  <iteminfo.category.none>Item</iteminfo.category.none>
+
+  <iteminfo.component.rangedweapon>Ranged weapon</iteminfo.component.rangedweapon>
+  <iteminfo.component.meleeweapon>Melee weapon</iteminfo.component.meleeweapon>
+  <iteminfo.component.projectile>Projectile</iteminfo.component.projectile>
+  <iteminfo.component.throwable>Throwable</iteminfo.component.throwable>
+  <iteminfo.component.itemcontainer>Container</iteminfo.component.itemcontainer>
+  <iteminfo.component.wearable>Wearable</iteminfo.component.wearable>
+  <iteminfo.component.holdable>Holdable</iteminfo.component.holdable>
+  <iteminfo.component.reactor>Reactor</iteminfo.component.reactor>
+  <iteminfo.component.engine>Engine</iteminfo.component.engine>
+  <iteminfo.component.pump>Pump</iteminfo.component.pump>
+  <iteminfo.component.sonar>Sonar</iteminfo.component.sonar>
+  <iteminfo.component.fabricator>Fabricator</iteminfo.component.fabricator>
+  <iteminfo.component.quality>Quality</iteminfo.component.quality>
+  <iteminfo.component.repairable>Repairable</iteminfo.component.repairable>
+  <iteminfo.component.geneticmaterial>Genetic material</iteminfo.component.geneticmaterial>
+  <iteminfo.component.lightcomponent>Light</iteminfo.component.lightcomponent>
+  <iteminfo.component.powercontainer>Battery</iteminfo.component.powercontainer>
+  <iteminfo.component.powerdistributor>Power distributor</iteminfo.component.powerdistributor>
+  <iteminfo.component.statushud>Status monitor</iteminfo.component.statushud>
+  <iteminfo.component.steering>Steering</iteminfo.component.steering>
+  <iteminfo.component.turret>Turret</iteminfo.component.turret>
+  <iteminfo.component.deconstructor>Deconstructor</iteminfo.component.deconstructor>
+  <iteminfo.component.planter>Planter</iteminfo.component.planter>
+  <iteminfo.component.door>Door</iteminfo.component.door>
+  <iteminfo.component.oxygengenerator>Oxygen generator</iteminfo.component.oxygengenerator>
+  <iteminfo.component.connectionpanel>Connection panel</iteminfo.component.connectionpanel>
+  <iteminfo.component.wire>Wire</iteminfo.component.wire>
+  <iteminfo.component.levelresource>Level resource</iteminfo.component.levelresource>
+  <iteminfo.component.triggercomponent>Trigger component</iteminfo.component.triggercomponent>
+  <iteminfo.component.signalcheckcomponent>Signal check component</iteminfo.component.signalcheckcomponent>
+  <iteminfo.component.controller>Controller</iteminfo.component.controller>
+  <iteminfo.component.trigger>Trigger area</iteminfo.component.trigger>
+  <iteminfo.component.pickable>Pickable</iteminfo.component.pickable>
+  <iteminfo.component.notcomponent>NOT component</iteminfo.component.notcomponent>
+  <iteminfo.component.powered>Power</iteminfo.component.powered>
+  <iteminfo.component.andcomponent>AND component</iteminfo.component.andcomponent>
+  <iteminfo.component.motionsensor>Motion sensor</iteminfo.component.motionsensor>
+  <iteminfo.component.repairtool>Repair tool</iteminfo.component.repairtool>
+  <iteminfo.component.terminal>Terminal</iteminfo.component.terminal>
+  <iteminfo.component.growable>Growable</iteminfo.component.growable>
+  <iteminfo.component.rope>Rope</iteminfo.component.rope>
+  <iteminfo.component.waterdetector>Water detector</iteminfo.component.waterdetector>
+  <iteminfo.component.custominterface>Custom interface</iteminfo.component.custominterface>
+  <iteminfo.component.delaycomponent>Delay component</iteminfo.component.delaycomponent>
+  <iteminfo.component.powertransfer>Power transfer</iteminfo.component.powertransfer>
+  <iteminfo.component.relaycomponent>Relay component</iteminfo.component.relaycomponent>
+  <iteminfo.component.vent>Vent</iteminfo.component.vent>
+  <iteminfo.component.functioncomponent>Function component</iteminfo.component.functioncomponent>
+  <iteminfo.component.trigonometricfunctioncomponent>Trigonometric component</iteminfo.component.trigonometricfunctioncomponent>
+  <iteminfo.component.ladder>Ladder</iteminfo.component.ladder>
+  <iteminfo.component.electricaldischarger>Electrical discharger</iteminfo.component.electricaldischarger>
+  <iteminfo.component.propulsion>Propulsion</iteminfo.component.propulsion>
+  <iteminfo.component.minimap>Minimap</iteminfo.component.minimap>
+  <iteminfo.component.oscillatorcomponent>Oscillator component</iteminfo.component.oscillatorcomponent>
+  <iteminfo.component.dockingport>Docking port</iteminfo.component.dockingport>
+  <iteminfo.component.orcomponent>OR component</iteminfo.component.orcomponent>
+  <iteminfo.component.wificomponent>WiFi component</iteminfo.component.wificomponent>
+  <iteminfo.component.buttonterminal>Button terminal</iteminfo.component.buttonterminal>
+  <iteminfo.component.idcard>ID card</iteminfo.component.idcard>
+  <iteminfo.component.itemlabel>Item label</iteminfo.component.itemlabel>
+  <iteminfo.component.demultiplexercomponent>Demultiplexer component</iteminfo.component.demultiplexercomponent>
+  <iteminfo.component.circuitbox>Circuit box</iteminfo.component.circuitbox>
+  <iteminfo.component.entityspawnercomponent>Entity spawner component</iteminfo.component.entityspawnercomponent>
+  <iteminfo.component.turretammo>Turret ammo</iteminfo.component.turretammo>
+  <iteminfo.component.memorycomponent>Memory component</iteminfo.component.memorycomponent>
+  <iteminfo.component.modulocomponent>Modulo component</iteminfo.component.modulocomponent>
+  <iteminfo.component.dividecomponent>Divide component</iteminfo.component.dividecomponent>
+  <iteminfo.component.xorcomponent>XOR component</iteminfo.component.xorcomponent>
+  <iteminfo.component.swappableprosthetic>Swappable prosthetic</iteminfo.component.swappableprosthetic>
+  <iteminfo.component.greatercomponent>Greater-than component</iteminfo.component.greatercomponent>
+  <iteminfo.component.sprayer>Sprayer</iteminfo.component.sprayer>
+  <iteminfo.component.subtractcomponent>Subtract component</iteminfo.component.subtractcomponent>
+  <iteminfo.component.scanner>Scanner</iteminfo.component.scanner>
+  <iteminfo.component.multiplexercomponent>Multiplexer component</iteminfo.component.multiplexercomponent>
+  <iteminfo.component.linkedcontrollercharactercomponent>Linked controller character component</iteminfo.component.linkedcontrollercharactercomponent>
+  <iteminfo.component.colorcomponent>Color component</iteminfo.component.colorcomponent>
+  <iteminfo.component.sonartransducer>Sonar transducer</iteminfo.component.sonartransducer>
+  <iteminfo.component.regexfindcomponent>Regex find component</iteminfo.component.regexfindcomponent>
+  <iteminfo.component.nametag>Name tag</iteminfo.component.nametag>
+  <iteminfo.component.addercomponent>Adder component</iteminfo.component.addercomponent>
+  <iteminfo.component.multiplycomponent>Multiply component</iteminfo.component.multiplycomponent>
+  <iteminfo.component.equalscomponent>Equals component</iteminfo.component.equalscomponent>
+  <iteminfo.component.remotecontroller>Remote controller</iteminfo.component.remotecontroller>
+  <iteminfo.component.concatcomponent>Concat component</iteminfo.component.concatcomponent>
+  <iteminfo.component.exponentiationcomponent>Exponentiation component</iteminfo.component.exponentiationcomponent>
+  <iteminfo.component.smokedetector>Smoke detector</iteminfo.component.smokedetector>
+  <iteminfo.component.oxygendetector>Oxygen detector</iteminfo.component.oxygendetector>
+
+
+  <iteminfo.prop.powercontainer.capacity>Battery capacity</iteminfo.prop.powercontainer.capacity>
+  <iteminfo.prop.lightcomponent.range>Light range</iteminfo.prop.lightcomponent.range>
+  <iteminfo.prop.meleeweapon.reload>Attack interval</iteminfo.prop.meleeweapon.reload>
+  <iteminfo.prop.rangedweapon.reload>Fire interval</iteminfo.prop.rangedweapon.reload>
+  <iteminfo.prop.turret.reload>Fire interval</iteminfo.prop.turret.reload>
+  <iteminfo.prop.itemcontainer.capacity>Capacity</iteminfo.prop.itemcontainer.capacity>
+  <iteminfo.prop.generic.msg>Message</iteminfo.prop.generic.msg>
+  <iteminfo.prop.generic.allowingameediting>Allow in-game editing</iteminfo.prop.generic.allowingameediting>
+  <iteminfo.prop.generic.pickingtime>Pickup time</iteminfo.prop.generic.pickingtime>
+  <iteminfo.prop.generic.canbepicked>Can be picked up</iteminfo.prop.generic.canbepicked>
+  <iteminfo.prop.generic.canbeselected>Can be selected</iteminfo.prop.generic.canbeselected>
+  <iteminfo.prop.generic.slots>Hand slots</iteminfo.prop.generic.slots>
+  <iteminfo.prop.generic.holdangle>Hold angle</iteminfo.prop.generic.holdangle>
+  <iteminfo.prop.generic.lockguiframeposition>Lock GUI frame</iteminfo.prop.generic.lockguiframeposition>
+  <iteminfo.prop.generic.guiframeoffset>GUI frame offset</iteminfo.prop.generic.guiframeoffset>
+  <iteminfo.prop.generic.powerconsumption>Power consumption</iteminfo.prop.generic.powerconsumption>
+  <iteminfo.prop.generic.handle1>Handle 1</iteminfo.prop.generic.handle1>
+  <iteminfo.prop.generic.handle2>Handle 2</iteminfo.prop.generic.handle2>
+  <iteminfo.prop.generic.holdpos>Hold position</iteminfo.prop.generic.holdpos>
+  <iteminfo.prop.generic.range>Range</iteminfo.prop.generic.range>
+  <iteminfo.prop.generic.swingamount>Swing amount</iteminfo.prop.generic.swingamount>
+  <iteminfo.prop.generic.swingspeed>Swing speed</iteminfo.prop.generic.swingspeed>
+  <iteminfo.prop.generic.swingwhenaiming>Swing when aiming</iteminfo.prop.generic.swingwhenaiming>
+  <iteminfo.prop.generic.swingwhenusing>Swing when using</iteminfo.prop.generic.swingwhenusing>
+  <iteminfo.prop.generic.swingwhenholding>Swing when holding</iteminfo.prop.generic.swingwhenholding>
+  <iteminfo.prop.generic.lightcolor>Light color</iteminfo.prop.generic.lightcolor>
+  <iteminfo.prop.generic.ison>Is on</iteminfo.prop.generic.ison>
+  <iteminfo.prop.generic.selectkey>Select key</iteminfo.prop.generic.selectkey>
+  <iteminfo.prop.generic.hudpriority>HUD priority</iteminfo.prop.generic.hudpriority>
+  <iteminfo.prop.generic.nodes>Nodes</iteminfo.prop.generic.nodes>
+  <iteminfo.prop.generic.castshadows>Cast shadows</iteminfo.prop.generic.castshadows>
+  <iteminfo.prop.generic.locked>Locked</iteminfo.prop.generic.locked>
+  <iteminfo.prop.generic.capacity>Capacity</iteminfo.prop.generic.capacity>
+  <iteminfo.prop.generic.aimpos>Aim position</iteminfo.prop.generic.aimpos>
+  <iteminfo.prop.generic.hideitems>Hide contained items</iteminfo.prop.generic.hideitems>
+  <iteminfo.prop.generic.aimable>Aimable</iteminfo.prop.generic.aimable>
+  <iteminfo.prop.generic.msgwhendropped>Message when dropped</iteminfo.prop.generic.msgwhendropped>
+  <iteminfo.prop.generic.characterusable>Character usable</iteminfo.prop.generic.characterusable>
+  <iteminfo.prop.generic.canbecombined>Can be combined</iteminfo.prop.generic.canbecombined>
+  <iteminfo.prop.generic.maxstacksize>Max stack size</iteminfo.prop.generic.maxstacksize>
+  <iteminfo.prop.generic.aimangle>Aim angle</iteminfo.prop.generic.aimangle>
+  <iteminfo.prop.generic.alphablend>Alpha blend</iteminfo.prop.generic.alphablend>
+  <iteminfo.prop.generic.pickkey>Pick key</iteminfo.prop.generic.pickkey>
+  <iteminfo.prop.generic.pulseamount>Pulse amount</iteminfo.prop.generic.pulseamount>
+  <iteminfo.prop.generic.pulsefrequency>Pulse frequency</iteminfo.prop.generic.pulsefrequency>
+  <iteminfo.prop.generic.flicker>Flicker</iteminfo.prop.generic.flicker>
+  <iteminfo.prop.generic.spritedepthwhendropped>Sprite depth when dropped</iteminfo.prop.generic.spritedepthwhendropped>
+  <iteminfo.prop.generic.minvoltage>Min voltage</iteminfo.prop.generic.minvoltage>
+  <iteminfo.prop.generic.vulnerabletoemp>Vulnerable to EMP</iteminfo.prop.generic.vulnerabletoemp>
+  <iteminfo.prop.generic.attachable>Attachable</iteminfo.prop.generic.attachable>
+  <iteminfo.prop.generic.disallowattachingovertags>Disallow attaching over tags</iteminfo.prop.generic.disallowattachingovertags>
+  <iteminfo.prop.generic.disableheadrotation>Disable head rotation</iteminfo.prop.generic.disableheadrotation>
+  <iteminfo.prop.generic.fixdurationlowskill>Fix time at low skill</iteminfo.prop.generic.fixdurationlowskill>
+  <iteminfo.prop.generic.fixdurationhighskill>Fix time at high skill</iteminfo.prop.generic.fixdurationhighskill>
+  <iteminfo.prop.generic.disallowattachingoversize>Disallow attaching over size</iteminfo.prop.generic.disallowattachingoversize>
+  <iteminfo.prop.generic.drawbehindsubs>Draw behind subs</iteminfo.prop.generic.drawbehindsubs>
+  <iteminfo.prop.generic.usespritedepth>Use sprite depth</iteminfo.prop.generic.usespritedepth>
+  <iteminfo.prop.generic.launchimpulse>Launch impulse</iteminfo.prop.generic.launchimpulse>
+  <iteminfo.prop.generic.output>Output signal</iteminfo.prop.generic.output>
+  <iteminfo.prop.generic.noautolock>No auto lock</iteminfo.prop.generic.noautolock>
+  <iteminfo.prop.generic.containedstateindicatorstyle>Contained state indicator style</iteminfo.prop.generic.containedstateindicatorstyle>
+  <iteminfo.prop.generic.falseoutput>False output signal</iteminfo.prop.generic.falseoutput>
+  <iteminfo.prop.generic.width>Width</iteminfo.prop.generic.width>
+  <iteminfo.prop.generic.removeoncombined>Remove when combined</iteminfo.prop.generic.removeoncombined>
+  <iteminfo.prop.generic.slotsperrow>Slots per row</iteminfo.prop.generic.slotsperrow>
+  <iteminfo.prop.generic.blinkfrequency>Blink frequency</iteminfo.prop.generic.blinkfrequency>
+  <iteminfo.prop.generic.attached>Attached</iteminfo.prop.generic.attached>
+  <iteminfo.prop.generic.deteriorationspeed>Deterioration speed</iteminfo.prop.generic.deteriorationspeed>
+  <iteminfo.prop.generic.reload>Reload time</iteminfo.prop.generic.reload>
+  <iteminfo.prop.generic.isactive>Is active</iteminfo.prop.generic.isactive>
+  <iteminfo.prop.generic.repairthreshold>Repair threshold</iteminfo.prop.generic.repairthreshold>
+  <iteminfo.prop.generic.mindeteriorationdelay>Min deterioration delay</iteminfo.prop.generic.mindeteriorationdelay>
+  <iteminfo.prop.generic.maxdeteriorationdelay>Max deterioration delay</iteminfo.prop.generic.maxdeteriorationdelay>
+  <iteminfo.prop.generic.flickerspeed>Flicker speed</iteminfo.prop.generic.flickerspeed>
+  <iteminfo.prop.generic.header>Header</iteminfo.prop.generic.header>
+  <iteminfo.prop.generic.drawinventory>Draw inventory</iteminfo.prop.generic.drawinventory>
+  <iteminfo.prop.generic.mindeteriorationcondition>Min deterioration condition</iteminfo.prop.generic.mindeteriorationcondition>
+  <iteminfo.prop.generic.itempos>Item position</iteminfo.prop.generic.itempos>
+  <iteminfo.prop.generic.allowingamespritedepthediting>Allow sprite depth editing</iteminfo.prop.generic.allowingamespritedepthediting>
+  <iteminfo.prop.generic.barrelpos>Barrel position</iteminfo.prop.generic.barrelpos>
+  <iteminfo.prop.generic.controlpose>Control pose</iteminfo.prop.generic.controlpose>
+  <iteminfo.prop.generic.containedspritedepth>Contained sprite depth</iteminfo.prop.generic.containedspritedepth>
+  <iteminfo.prop.generic.drawhudwhenequipped>Draw HUD when equipped</iteminfo.prop.generic.drawhudwhenequipped>
+  <iteminfo.prop.generic.allowuioverlap>Allow UI overlap</iteminfo.prop.generic.allowuioverlap>
+  <iteminfo.prop.generic.spread>Spread</iteminfo.prop.generic.spread>
+  <iteminfo.prop.generic.iteminterval>Item interval</iteminfo.prop.generic.iteminterval>
+  <iteminfo.prop.generic.deattachduration>Detach duration</iteminfo.prop.generic.deattachduration>
+  <iteminfo.prop.generic.combatpriority>Combat priority</iteminfo.prop.generic.combatpriority>
+  <iteminfo.prop.generic.reattachable>Reattachable</iteminfo.prop.generic.reattachable>
+  <iteminfo.prop.generic.randomoffsetfromwall>Random offset from wall</iteminfo.prop.generic.randomoffsetfromwall>
+  <iteminfo.prop.generic.damagedoors>Damage doors</iteminfo.prop.generic.damagedoors>
+  <iteminfo.prop.generic.throwforce>Throw force</iteminfo.prop.generic.throwforce>
+  <iteminfo.prop.generic.targetsignal>Target signal</iteminfo.prop.generic.targetsignal>
+  <iteminfo.prop.generic.force>Force</iteminfo.prop.generic.force>
+  <iteminfo.prop.generic.itemrotation>Item rotation</iteminfo.prop.generic.itemrotation>
+  <iteminfo.prop.generic.maxoutputlength>Max output length</iteminfo.prop.generic.maxoutputlength>
+  <iteminfo.prop.generic.radius>Radius</iteminfo.prop.generic.radius>
+  <iteminfo.prop.generic.limbtype>Limb type</iteminfo.prop.generic.limbtype>
+  <iteminfo.prop.generic.removecontaineditemsondeconstruct>Remove contents on deconstruct</iteminfo.prop.generic.removecontaineditemsondeconstruct>
+  <iteminfo.prop.generic.maxstressdeteriorationmultiplier>Max stress deterioration multiplier</iteminfo.prop.generic.maxstressdeteriorationmultiplier>
+  <iteminfo.prop.generic.stressdeteriorationdecreasespeed>Stress deterioration decrease speed</iteminfo.prop.generic.stressdeteriorationdecreasespeed>
+  <iteminfo.prop.generic.isopen>Is open</iteminfo.prop.generic.isopen>
+  <iteminfo.prop.generic.stressdeteriorationincreasespeed>Stress deterioration increase speed</iteminfo.prop.generic.stressdeteriorationincreasespeed>
+  <iteminfo.prop.generic.stressdeteriorationthreshold>Stress deterioration threshold</iteminfo.prop.generic.stressdeteriorationthreshold>
+  <iteminfo.prop.generic.removeonhit>Remove on hit</iteminfo.prop.generic.removeonhit>
+  <iteminfo.prop.generic.sticktocharacters>Stick to characters</iteminfo.prop.generic.sticktocharacters>
+  <iteminfo.prop.generic.crosshairscale>Crosshair scale</iteminfo.prop.generic.crosshairscale>
+  <iteminfo.prop.generic.unskilledspread>Spread at low skill</iteminfo.prop.generic.unskilledspread>
+  <iteminfo.prop.generic.hitscan>Hitscan</iteminfo.prop.generic.hitscan>
+  <iteminfo.prop.generic.openingspeed>Opening speed</iteminfo.prop.generic.openingspeed>
+  <iteminfo.prop.generic.showconditionincontainedstateindicator>Show condition in indicator</iteminfo.prop.generic.showconditionincontainedstateindicator>
+  <iteminfo.prop.generic.uilabel>UI label</iteminfo.prop.generic.uilabel>
+  <iteminfo.prop.generic.triggeredby>Triggered by</iteminfo.prop.generic.triggeredby>
+  <iteminfo.prop.generic.contained>Contained</iteminfo.prop.generic.contained>
+  <iteminfo.prop.generic.containedstateindicatorslot>Contained state indicator slot</iteminfo.prop.generic.containedstateindicatorslot>
+  <iteminfo.prop.generic.distancebasedforce>Distance-based force</iteminfo.prop.generic.distancebasedforce>
+  <iteminfo.prop.generic.showcontainedstateindicator>Show contained state indicator</iteminfo.prop.generic.showcontainedstateindicator>
+  <iteminfo.prop.generic.shadowscale>Shadow scale</iteminfo.prop.generic.shadowscale>
+  <iteminfo.prop.generic.continuousoutput>Continuous output</iteminfo.prop.generic.continuousoutput>
+  <iteminfo.prop.generic.voltage>Voltage</iteminfo.prop.generic.voltage>
+  <iteminfo.prop.generic.closingspeed>Closing speed</iteminfo.prop.generic.closingspeed>
+  <iteminfo.prop.generic.maxflow>Max flow</iteminfo.prop.generic.maxflow>
+  <iteminfo.prop.generic.togglecooldown>Toggle cooldown</iteminfo.prop.generic.togglecooldown>
+  <iteminfo.prop.generic.usebetweenoutpostmodules>Use between outpost modules</iteminfo.prop.generic.usebetweenoutpostmodules>
+  <iteminfo.prop.generic.timeframe>Time frame</iteminfo.prop.generic.timeframe>
+  <iteminfo.prop.generic.height>Height</iteminfo.prop.generic.height>
+  <iteminfo.prop.generic.directionalforce>Directional force</iteminfo.prop.generic.directionalforce>
+  <iteminfo.prop.generic.fireprobability>Fire probability</iteminfo.prop.generic.fireprobability>
+  <iteminfo.prop.generic.rotationlimits>Rotation limits</iteminfo.prop.generic.rotationlimits>
+  <iteminfo.prop.generic.maxtargetstohit>Max targets to hit</iteminfo.prop.generic.maxtargetstohit>
+  <iteminfo.prop.generic.spawnwithid>Spawn with</iteminfo.prop.generic.spawnwithid>
+  <iteminfo.prop.generic.verticalforce>Vertical force</iteminfo.prop.generic.verticalforce>
+  <iteminfo.prop.generic.plantlight>Plant light</iteminfo.prop.generic.plantlight>
+  <iteminfo.prop.generic.relativedirectionalforce>Relative directional force</iteminfo.prop.generic.relativedirectionalforce>
+  <iteminfo.prop.generic.direction>Direction</iteminfo.prop.generic.direction>
+  <iteminfo.prop.generic.botsshouldkeepopen>Bots keep open</iteminfo.prop.generic.botsshouldkeepopen>
+  <iteminfo.prop.generic.linkable>Linkable</iteminfo.prop.generic.linkable>
+  <iteminfo.prop.generic.togglewhenclicked>Toggle when clicked</iteminfo.prop.generic.togglewhenclicked>
+  <iteminfo.prop.generic.canbeoverloaded>Can be overloaded</iteminfo.prop.generic.canbeoverloaded>
+  <iteminfo.prop.generic.bodyoffset>Body offset</iteminfo.prop.generic.bodyoffset>
+  <iteminfo.prop.generic.sticktostructures>Stick to structures</iteminfo.prop.generic.sticktostructures>
+  <iteminfo.prop.generic.sticktodoors>Stick to doors</iteminfo.prop.generic.sticktodoors>
+  <iteminfo.prop.generic.function>Function</iteminfo.prop.generic.function>
+  <iteminfo.prop.generic.displaycontainedstatus>Display contained status</iteminfo.prop.generic.displaycontainedstatus>
+  <iteminfo.prop.generic.extrastacksize>Extra stack size</iteminfo.prop.generic.extrastacksize>
+  <iteminfo.prop.generic.currpowerconsumption>Current power consumption</iteminfo.prop.generic.currpowerconsumption>
+  <iteminfo.prop.generic.penetration>Penetration</iteminfo.prop.generic.penetration>
+  <iteminfo.prop.generic.maxrechargespeed>Max recharge speed</iteminfo.prop.generic.maxrechargespeed>
+  <iteminfo.prop.generic.maxoutput>Max output</iteminfo.prop.generic.maxoutput>
+  <iteminfo.prop.generic.autofill>Auto fill</iteminfo.prop.generic.autofill>
+  <iteminfo.prop.generic.tooltipvaluemin>Tooltip value min</iteminfo.prop.generic.tooltipvaluemin>
+  <iteminfo.prop.generic.tooltipvaluemax>Tooltip value max</iteminfo.prop.generic.tooltipvaluemax>
+  <iteminfo.prop.generic.containablerestrictions>Containable restrictions</iteminfo.prop.generic.containablerestrictions>
+  <iteminfo.prop.generic.effect>Effect</iteminfo.prop.generic.effect>
+  <iteminfo.prop.generic.forcefluctuation>Force fluctuation</iteminfo.prop.generic.forcefluctuation>
+  <iteminfo.prop.generic.nameidentifier>Name identifier</iteminfo.prop.generic.nameidentifier>
+  <iteminfo.prop.generic.horizontalforce>Horizontal force</iteminfo.prop.generic.horizontalforce>
+  <iteminfo.prop.generic.scale>Scale</iteminfo.prop.generic.scale>
+  <iteminfo.prop.generic.movableframe>Movable frame</iteminfo.prop.generic.movableframe>
+  <iteminfo.prop.generic.lightspritescale>Light sprite scale</iteminfo.prop.generic.lightspritescale>
+  <iteminfo.prop.generic.springstiffnesslowskill>Spring stiffness at low skill</iteminfo.prop.generic.springstiffnesslowskill>
+  <iteminfo.prop.generic.springstiffnesshighskill>Spring stiffness at high skill</iteminfo.prop.generic.springstiffnesshighskill>
+  <iteminfo.prop.generic.springdampinglowskill>Spring damping at low skill</iteminfo.prop.generic.springdampinglowskill>
+  <iteminfo.prop.generic.springdampinghighskill>Spring damping at high skill</iteminfo.prop.generic.springdampinghighskill>
+  <iteminfo.prop.generic.rotationspeedlowskill>Rotation speed at low skill</iteminfo.prop.generic.rotationspeedlowskill>
+  <iteminfo.prop.generic.rotationspeedhighskill>Rotation speed at high skill</iteminfo.prop.generic.rotationspeedhighskill>
+  <iteminfo.prop.generic.rangex>Range X</iteminfo.prop.generic.rangex>
+  <iteminfo.prop.generic.rangey>Range Y</iteminfo.prop.generic.rangey>
+  <iteminfo.prop.generic.keepopenwhenequipped>Keep open when equipped</iteminfo.prop.generic.keepopenwhenequipped>
+  <iteminfo.prop.generic.showprojectileindicator>Show projectile indicator</iteminfo.prop.generic.showprojectileindicator>
+  <iteminfo.prop.generic.sticktoitems>Stick to items</iteminfo.prop.generic.sticktoitems>
+  <iteminfo.prop.generic.targetcharacters>Target characters</iteminfo.prop.generic.targetcharacters>
+  <iteminfo.prop.generic.minimumvelocity>Minimum velocity</iteminfo.prop.generic.minimumvelocity>
+  <iteminfo.prop.generic.showchargeindicator>Show charge indicator</iteminfo.prop.generic.showchargeindicator>
+  <iteminfo.prop.generic.hudpos>HUD position</iteminfo.prop.generic.hudpos>
+  <iteminfo.prop.generic.hitscancount>Hitscan count</iteminfo.prop.generic.hitscancount>
+  <iteminfo.prop.generic.holdtrigger>Hold trigger</iteminfo.prop.generic.holdtrigger>
+  <iteminfo.prop.generic.recoildistance>Recoil distance</iteminfo.prop.generic.recoildistance>
+  <iteminfo.prop.generic.structurefixamount>Structure fix amount</iteminfo.prop.generic.structurefixamount>
+  <iteminfo.prop.generic.maxlength>Max length</iteminfo.prop.generic.maxlength>
+  <iteminfo.prop.generic.istoggle>Is toggle</iteminfo.prop.generic.istoggle>
+  <iteminfo.prop.generic.updateinterval>Update interval</iteminfo.prop.generic.updateinterval>
+  <iteminfo.prop.generic.delay>Delay</iteminfo.prop.generic.delay>
+  <iteminfo.prop.generic.charge>Charge</iteminfo.prop.generic.charge>
+  <iteminfo.prop.generic.aimdelay>Aim delay</iteminfo.prop.generic.aimdelay>
+  <iteminfo.prop.generic.maxangleoffset>Max angle offset</iteminfo.prop.generic.maxangleoffset>
+  <iteminfo.prop.generic.maxvelocity>Max velocity</iteminfo.prop.generic.maxvelocity>
+  <iteminfo.prop.generic.launchrotation>Launch rotation</iteminfo.prop.generic.launchrotation>
+  <iteminfo.prop.generic.firingoffset>Firing offset</iteminfo.prop.generic.firingoffset>
+  <iteminfo.prop.generic.projectilecount>Projectile count</iteminfo.prop.generic.projectilecount>
+  <iteminfo.prop.generic.projectilepullforce>Projectile pull force</iteminfo.prop.generic.projectilepullforce>
+  <iteminfo.prop.generic.sourcepullforce>Source pull force</iteminfo.prop.generic.sourcepullforce>
+  <iteminfo.prop.generic.targetpullforce>Target pull force</iteminfo.prop.generic.targetpullforce>
+  <iteminfo.prop.generic.impulsespread>Impulse spread</iteminfo.prop.generic.impulsespread>
+  <iteminfo.prop.generic.randommovement>Random movement</iteminfo.prop.generic.randommovement>
+  <iteminfo.prop.generic.lerpforces>Lerp forces</iteminfo.prop.generic.lerpforces>
+  <iteminfo.prop.generic.forcefluctuationstrength>Force fluctuation strength</iteminfo.prop.generic.forcefluctuationstrength>
+  <iteminfo.prop.generic.forcefluctuationinterval>Force fluctuation interval</iteminfo.prop.generic.forcefluctuationinterval>
+  <iteminfo.prop.generic.salinityeffect>Salinity effect</iteminfo.prop.generic.salinityeffect>
+  <iteminfo.prop.generic.randomrotation>Random rotation</iteminfo.prop.generic.randomrotation>
+  <iteminfo.prop.generic.randomscale>Random scale</iteminfo.prop.generic.randomscale>
+  <iteminfo.prop.generic.randomoffset>Random offset</iteminfo.prop.generic.randomoffset>
+  <iteminfo.prop.generic.randomgroupid>Random group ID</iteminfo.prop.generic.randomgroupid>
+  <iteminfo.prop.generic.gameversion>Game version</iteminfo.prop.generic.gameversion>
+  <iteminfo.prop.generic.name>Name</iteminfo.prop.generic.name>
+  <iteminfo.prop.generic.usablein>Usable in</iteminfo.prop.generic.usablein>
+  <iteminfo.prop.generic.target>Target</iteminfo.prop.generic.target>
+  <iteminfo.prop.generic.targetitems>Target items</iteminfo.prop.generic.targetitems>
+  <iteminfo.prop.generic.targetsubmarines>Target submarines</iteminfo.prop.generic.targetsubmarines>
+  <iteminfo.prop.generic.resetwhensignalreceived>Reset when signal received</iteminfo.prop.generic.resetwhensignalreceived>
+  <iteminfo.prop.generic.resetwhendifferentsignalreceived>Reset on different signal</iteminfo.prop.generic.resetwhendifferentsignalreceived>
+  <iteminfo.prop.generic.aicurrenttargetprioritymultiplier>AI target priority multiplier</iteminfo.prop.generic.aicurrenttargetprioritymultiplier>
+  <iteminfo.prop.generic.welcomemessage>Welcome message</iteminfo.prop.generic.welcomemessage>
+  <iteminfo.prop.generic.randomaimmintime>Random aim min time</iteminfo.prop.generic.randomaimmintime>
+  <iteminfo.prop.generic.randomaimmaxtime>Random aim max time</iteminfo.prop.generic.randomaimmaxtime>
+  <iteminfo.prop.generic.snapanimduration>Snap animation duration</iteminfo.prop.generic.snapanimduration>
+  <iteminfo.prop.generic.origin>Origin</iteminfo.prop.generic.origin>
+  <iteminfo.prop.generic.minimumplantersize>Minimum planter size</iteminfo.prop.generic.minimumplantersize>
+  <iteminfo.prop.generic.inheritstatuseffectsfrom>Inherit status effects from</iteminfo.prop.generic.inheritstatuseffectsfrom>
+  <iteminfo.prop.generic.droponconnect>Drop on connect</iteminfo.prop.generic.droponconnect>
+  <iteminfo.prop.generic.ignoresignals>Ignore signals</iteminfo.prop.generic.ignoresignals>
+  <iteminfo.prop.generic.useitemcount>Use item count</iteminfo.prop.generic.useitemcount>
+  <iteminfo.prop.generic.usecondition>Use condition</iteminfo.prop.generic.usecondition>
+  <iteminfo.prop.generic.condition>Condition</iteminfo.prop.generic.condition>
+  <iteminfo.prop.generic.health>Condition</iteminfo.prop.generic.health>
+  <iteminfo.prop.generic.activationthreshold>Activation threshold</iteminfo.prop.generic.activationthreshold>
+  <iteminfo.prop.generic.canbeflipped>Can be flipped</iteminfo.prop.generic.canbeflipped>
+  <iteminfo.prop.generic.displayunits>Display units</iteminfo.prop.generic.displayunits>
+  <iteminfo.prop.generic.displayname>Display name</iteminfo.prop.generic.displayname>
+
+
+  <iteminfo.prop.generic.horizontal>Horizontal</iteminfo.prop.generic.horizontal>
+  <iteminfo.prop.generic.underfertilizeddamage>Underfertilized damage</iteminfo.prop.generic.underfertilizeddamage>
+  <iteminfo.prop.generic.toodrythreshold>Too dry threshold</iteminfo.prop.generic.toodrythreshold>
+  <iteminfo.prop.generic.vinescale>Vine scale</iteminfo.prop.generic.vinescale>
+  <iteminfo.prop.generic.flowpercentage>Flow percentage</iteminfo.prop.generic.flowpercentage>
+  <iteminfo.prop.generic.overwaterdamage>Overwater damage</iteminfo.prop.generic.overwaterdamage>
+  <iteminfo.prop.generic.prostheticslimbtypes>Prosthetic limb types</iteminfo.prop.generic.prostheticslimbtypes>
+  <iteminfo.prop.generic.seedspawnchance>Seed spawn chance</iteminfo.prop.generic.seedspawnchance>
+  <iteminfo.prop.generic.growthspeed>Growth speed</iteminfo.prop.generic.growthspeed>
+  <iteminfo.prop.generic.maximumvines>Maximum vines</iteminfo.prop.generic.maximumvines>
+  <iteminfo.prop.generic.drynessdamage>Dryness damage</iteminfo.prop.generic.drynessdamage>
+  <iteminfo.prop.generic.flowerquantity>Flower quantity</iteminfo.prop.generic.flowerquantity>
+  <iteminfo.prop.generic.productspawnchance>Product spawn chance</iteminfo.prop.generic.productspawnchance>
+  <iteminfo.prop.generic.underfertilizedthreshold>Underfertilized threshold</iteminfo.prop.generic.underfertilizedthreshold>
+  <iteminfo.prop.generic.leafprobability>Leaf probability</iteminfo.prop.generic.leafprobability>
+  <iteminfo.prop.generic.overfertilizeddamage>Overfertilized damage</iteminfo.prop.generic.overfertilizeddamage>
+  <iteminfo.prop.generic.overfertilizedthreshold>Overfertilized threshold</iteminfo.prop.generic.overfertilizedthreshold>
+  <iteminfo.prop.generic.healthpervine>Health per vine</iteminfo.prop.generic.healthpervine>
+  <iteminfo.prop.generic.vinetint>Vine tint</iteminfo.prop.generic.vinetint>
+  <iteminfo.prop.generic.hasintegratedbuttons>Has integrated buttons</iteminfo.prop.generic.hasintegratedbuttons>
+  <iteminfo.prop.generic.overwaterthreshold>Overwater threshold</iteminfo.prop.generic.overwaterthreshold>
+  <iteminfo.prop.generic.spritewidth>Sprite width</iteminfo.prop.generic.spritewidth>
+  <iteminfo.prop.generic.sticktodeflective>Stick to deflective</iteminfo.prop.generic.sticktodeflective>
+  <iteminfo.prop.generic.snaponcollision>Snap on collision</iteminfo.prop.generic.snaponcollision>
+  <iteminfo.prop.generic.itemsuseinventoryplacement>Items use inventory placement</iteminfo.prop.generic.itemsuseinventoryplacement>
+  <iteminfo.prop.generic.tile>Tile</iteminfo.prop.generic.tile>
+  <iteminfo.prop.generic.hitonlycharacters>Hit only characters</iteminfo.prop.generic.hitonlycharacters>
+  <iteminfo.prop.generic.autointeractwithcontained>Auto interact with contained</iteminfo.prop.generic.autointeractwithcontained>
+  <iteminfo.prop.generic.indicatorsize>Indicator size</iteminfo.prop.generic.indicatorsize>
+  <iteminfo.prop.generic.userpos>User position</iteminfo.prop.generic.userpos>
+  <iteminfo.prop.generic.indicatorposition>Indicator position</iteminfo.prop.generic.indicatorposition>
+  <iteminfo.prop.generic.displaybordersize>Display border size</iteminfo.prop.generic.displaybordersize>
+  <iteminfo.prop.generic.attachedbydefault>Attached by default</iteminfo.prop.generic.attachedbydefault>
+  <iteminfo.prop.generic.sticktolighttargets>Stick to light targets</iteminfo.prop.generic.sticktolighttargets>
+  <iteminfo.prop.generic.lightoffset>Light offset</iteminfo.prop.generic.lightoffset>
+  <iteminfo.prop.generic.rechargespeed>Recharge speed</iteminfo.prop.generic.rechargespeed>
+  <iteminfo.prop.generic.randomaimamount>Random aim amount</iteminfo.prop.generic.randomaimamount>
+  <iteminfo.prop.generic.usehandrotationforholdangle>Use hand rotation for hold angle</iteminfo.prop.generic.usehandrotationforholdangle>
+  <iteminfo.prop.generic.flowertint>Flower tint</iteminfo.prop.generic.flowertint>
+  <iteminfo.prop.generic.hudlayer>HUD layer</iteminfo.prop.generic.hudlayer>
+  <iteminfo.prop.generic.grownplantname>Grown plant name</iteminfo.prop.generic.grownplantname>
+  <iteminfo.prop.generic.offset>Offset</iteminfo.prop.generic.offset>
+  <iteminfo.prop.generic.ishorizontal>Is horizontal</iteminfo.prop.generic.ishorizontal>
+  <iteminfo.prop.generic.quickusemovesitemsinside>Quick use moves items inside</iteminfo.prop.generic.quickusemovesitemsinside>
+  <iteminfo.prop.generic.weapondamagemodifier>Weapon damage modifier</iteminfo.prop.generic.weapondamagemodifier>
+  <iteminfo.prop.generic.baseflowerscale>Base flower scale</iteminfo.prop.generic.baseflowerscale>
+  <iteminfo.prop.generic.color>Color</iteminfo.prop.generic.color>
+  <iteminfo.prop.generic.waterusedpervine>Water used per vine</iteminfo.prop.generic.waterusedpervine>
+  <iteminfo.prop.generic.maxforce>Max force</iteminfo.prop.generic.maxforce>
+  <iteminfo.prop.generic.allowswappingwhenpicked>Allow swapping when picked</iteminfo.prop.generic.allowswappingwhenpicked>
+  <iteminfo.prop.generic.armorvalue>Armor value</iteminfo.prop.generic.armorvalue>
+  <iteminfo.prop.generic.drawuserbehind>Draw user behind</iteminfo.prop.generic.drawuserbehind>
+  <iteminfo.prop.generic.vinetilesize>Vine tile size</iteminfo.prop.generic.vinetilesize>
+  <iteminfo.prop.generic.friendlyfire>Friendly fire</iteminfo.prop.generic.friendlyfire>
+  <iteminfo.prop.generic.propellerpos>Propeller position</iteminfo.prop.generic.propellerpos>
+  <iteminfo.prop.generic.qualitylevel>Quality level</iteminfo.prop.generic.qualitylevel>
+  <iteminfo.prop.generic.containedspritedepths>Contained sprite depths</iteminfo.prop.generic.containedspritedepths>
+  <iteminfo.prop.generic.readonly>Read only</iteminfo.prop.generic.readonly>
+  <iteminfo.prop.generic.linestartsymbol>Line start symbol</iteminfo.prop.generic.linestartsymbol>
+  <iteminfo.prop.generic.variants>Variants</iteminfo.prop.generic.variants>
+  <iteminfo.prop.generic.disablewhenrangedweaponequipped>Disable when ranged weapon equipped</iteminfo.prop.generic.disablewhenrangedweaponequipped>
+  <iteminfo.prop.generic.state>State</iteminfo.prop.generic.state>
+  <iteminfo.prop.generic.maxchargetime>Max charge time</iteminfo.prop.generic.maxchargetime>
+  <iteminfo.prop.generic.textcolor>Text color</iteminfo.prop.generic.textcolor>
+  <iteminfo.prop.generic.accessonlywhenbroken>Access only when broken</iteminfo.prop.generic.accessonlywhenbroken>
+  <iteminfo.prop.generic.targetmonsters>Target monsters</iteminfo.prop.generic.targetmonsters>
+  <iteminfo.prop.generic.autohidescrollbar>Auto hide scrollbar</iteminfo.prop.generic.autohidescrollbar>
+  <iteminfo.prop.generic.window>Window</iteminfo.prop.generic.window>
+  <iteminfo.prop.generic.marginmultiplier>Margin multiplier</iteminfo.prop.generic.marginmultiplier>
+  <iteminfo.prop.generic.targetminmass>Target min mass</iteminfo.prop.generic.targetminmass>
+  <iteminfo.prop.generic.allowselectingwhenselectedbyother>Allow selecting when selected by other</iteminfo.prop.generic.allowselectingwhenselectedbyother>
+  <iteminfo.prop.generic.autoscrolltobottom>Auto scroll to bottom</iteminfo.prop.generic.autoscrolltobottom>
+  <iteminfo.prop.generic.depth>Depth</iteminfo.prop.generic.depth>
+  <iteminfo.prop.generic.allowputtinginothercharacters>Allow putting in other characters</iteminfo.prop.generic.allowputtinginothercharacters>
+  <iteminfo.prop.generic.linkuitocomponent>Link UI to component</iteminfo.prop.generic.linkuitocomponent>
+  <iteminfo.prop.generic.showtotalstackcapacityincontainedstateindicator>Show total stack capacity in indicator</iteminfo.prop.generic.showtotalstackcapacityincontainedstateindicator>
+  <iteminfo.prop.generic.kickoutcharactermsg>Kick out character message</iteminfo.prop.generic.kickoutcharactermsg>
+  <iteminfo.prop.generic.overlaycolor>Overlay color</iteminfo.prop.generic.overlaycolor>
+  <iteminfo.prop.generic.toomuchlightthreshold>Too much light threshold</iteminfo.prop.generic.toomuchlightthreshold>
+  <iteminfo.prop.generic.damageuser>Damage user</iteminfo.prop.generic.damageuser>
+  <iteminfo.prop.generic.showtexts>Show texts</iteminfo.prop.generic.showtexts>
+  <iteminfo.prop.generic.allowselectingwhenselectedbybot>Allow selecting when selected by bot</iteminfo.prop.generic.allowselectingwhenselectedbybot>
+  <iteminfo.prop.generic.forceusertostayattached>Force user to stay attached</iteminfo.prop.generic.forceusertostayattached>
+  <iteminfo.prop.generic.notenoughlightthreshold>Not enough light threshold</iteminfo.prop.generic.notenoughlightthreshold>
+  <iteminfo.prop.generic.spawnwithidonce>Spawn with once</iteminfo.prop.generic.spawnwithidonce>
+  <iteminfo.prop.generic.toomuchlightdamage>Too much light damage</iteminfo.prop.generic.toomuchlightdamage>
+  <iteminfo.prop.generic.leaftint>Leaf tint</iteminfo.prop.generic.leaftint>
+  <iteminfo.prop.generic.selectingkickscharacterout>Selecting kicks character out</iteminfo.prop.generic.selectingkickscharacterout>
+  <iteminfo.prop.generic.putothercharactermsg>Put other character message</iteminfo.prop.generic.putothercharactermsg>
+
+
+  <iteminfo.prop.generic.onlyhumans>Only humans</iteminfo.prop.generic.onlyhumans>
+  <iteminfo.prop.generic.ignoredead>Ignore dead</iteminfo.prop.generic.ignoredead>
+  <iteminfo.prop.generic.detectoffset>Detect offset</iteminfo.prop.generic.detectoffset>
+  <iteminfo.prop.generic.autooperate>Auto operate</iteminfo.prop.generic.autooperate>
+  <iteminfo.prop.generic.friendlytag>Friendly tag</iteminfo.prop.generic.friendlytag>
+  <iteminfo.prop.generic.allowautooperatewithwiring>Allow auto operate with wiring</iteminfo.prop.generic.allowautooperatewithwiring>
+  <iteminfo.prop.generic.targethumans>Target humans</iteminfo.prop.generic.targethumans>
+  <iteminfo.prop.generic.deactivationtime>Deactivation time</iteminfo.prop.generic.deactivationtime>
+  <iteminfo.prop.generic.ignoreprojectileswhileactive>Ignore projectiles while active</iteminfo.prop.generic.ignoreprojectileswhileactive>
+  <iteminfo.prop.generic.prismatic>Prismatic</iteminfo.prop.generic.prismatic>
+  <iteminfo.prop.generic.snapwhennotaimed>Snap when not aimed</iteminfo.prop.generic.snapwhennotaimed>
+  <iteminfo.prop.generic.reelsoundpitchslide>Reel sound pitch slide</iteminfo.prop.generic.reelsoundpitchslide>
+  <iteminfo.prop.generic.breakfrommiddle>Break from middle</iteminfo.prop.generic.breakfrommiddle>
+  <iteminfo.prop.generic.maxangle>Max angle</iteminfo.prop.generic.maxangle>
+  <iteminfo.prop.generic.itemsperrow>Items per row</iteminfo.prop.generic.itemsperrow>
+  <iteminfo.prop.generic.allowdraganddrop>Allow drag and drop</iteminfo.prop.generic.allowdraganddrop>
+  <iteminfo.prop.generic.blocksplayers>Blocks players</iteminfo.prop.generic.blocksplayers>
+  <iteminfo.prop.generic.attachestofloor>Attaches to floor</iteminfo.prop.generic.attachestofloor>
+  <iteminfo.prop.generic.allowattachinsidedoors>Allow attach inside doors</iteminfo.prop.generic.allowattachinsidedoors>
+  <iteminfo.prop.generic.maindockingport>Main docking port</iteminfo.prop.generic.maindockingport>
+  <iteminfo.prop.generic.applyeffectsondocking>Apply effects on docking</iteminfo.prop.generic.applyeffectsondocking>
+  <iteminfo.prop.generic.forcedockingdirection>Force docking direction</iteminfo.prop.generic.forcedockingdirection>
+  <iteminfo.prop.generic.enableitemfinder>Enable item finder</iteminfo.prop.generic.enableitemfinder>
+  <iteminfo.prop.generic.enablehullcondition>Enable hull condition</iteminfo.prop.generic.enablehullcondition>
+  <iteminfo.prop.generic.enableelectricalview>Enable electrical view</iteminfo.prop.generic.enableelectricalview>
+  <iteminfo.prop.generic.enablehullstatus>Enable hull status</iteminfo.prop.generic.enablehullstatus>
+  <iteminfo.prop.generic.linkwithotherventsidortag>Link with other vents</iteminfo.prop.generic.linkwithotherventsidortag>
+  <iteminfo.prop.generic.shouldoxygenflowtohull>Oxygen flows to hull</iteminfo.prop.generic.shouldoxygenflowtohull>
+  <iteminfo.prop.generic.fixedoxygenconsumptionfromothervents>Fixed oxygen consumption</iteminfo.prop.generic.fixedoxygenconsumptionfromothervents>
+  <iteminfo.prop.generic.outputtype>Output type</iteminfo.prop.generic.outputtype>
+  <iteminfo.prop.generic.frequency>Frequency</iteminfo.prop.generic.frequency>
+  <iteminfo.prop.generic.autoinject>Auto inject</iteminfo.prop.generic.autoinject>
+  <iteminfo.prop.generic.ignorecharacters>Ignore characters</iteminfo.prop.generic.ignorecharacters>
+  <iteminfo.prop.generic.particles>Particles</iteminfo.prop.generic.particles>
+  <iteminfo.prop.generic.inheritrequiredskillsfrom>Inherit required skills from</iteminfo.prop.generic.inheritrequiredskillsfrom>
+  <iteminfo.prop.generic.notenoughlightdamage>Not enough light damage</iteminfo.prop.generic.notenoughlightdamage>
+  <iteminfo.prop.generic.allowscasingwhendropped>Keep casing when dropped</iteminfo.prop.generic.allowscasingwhendropped>
+  <iteminfo.prop.generic.zapsoundtag>Zap sound tag</iteminfo.prop.generic.zapsoundtag>
+  <iteminfo.prop.generic.usefiringoffsetformuzzleflash>Use firing offset for muzzle flash</iteminfo.prop.generic.usefiringoffsetformuzzleflash>
+  <iteminfo.prop.generic.limitedattachable>Limited attachable</iteminfo.prop.generic.limitedattachable>
+  <iteminfo.prop.generic.scrollable>Scrollable</iteminfo.prop.generic.scrollable>
+  <iteminfo.prop.generic.sightrange>Sight range</iteminfo.prop.generic.sightrange>
+  <iteminfo.prop.generic.minsightrange>Min sight range</iteminfo.prop.generic.minsightrange>
+  <iteminfo.prop.generic.maxsightrange>Max sight range</iteminfo.prop.generic.maxsightrange>
+  <iteminfo.prop.generic.static>Static</iteminfo.prop.generic.static>
+  <iteminfo.prop.generic.minleveldifficulty>Min difficulty</iteminfo.prop.generic.minleveldifficulty>
+  <iteminfo.prop.generic.hidefornontraitors>Hide for non-traitors</iteminfo.prop.generic.hidefornontraitors>
+  <iteminfo.prop.generic.requiresrecipe>Requires recipe</iteminfo.prop.generic.requiresrecipe>
+  <iteminfo.prop.generic.fabricationlimitmin>Fabrication limit</iteminfo.prop.generic.fabricationlimitmin>
+  <iteminfo.prop.generic.timeinoutposts>Time in outposts</iteminfo.prop.generic.timeinoutposts>
+  <iteminfo.prop.generic.chooserandom>Choose random</iteminfo.prop.generic.chooserandom>
+  <iteminfo.prop.generic.time>Time</iteminfo.prop.generic.time>
+  <iteminfo.prop.generic.replacementonuninstall>Replacement on uninstall</iteminfo.prop.generic.replacementonuninstall>
+  <iteminfo.prop.generic.blockedsubmarinetypes>Blocked submarine types</iteminfo.prop.generic.blockedsubmarinetypes>
+  <iteminfo.prop.generic.canbebought>Can be bought</iteminfo.prop.generic.canbebought>
+  <iteminfo.prop.generic.allowtransfershere>Allow transfers here</iteminfo.prop.generic.allowtransfershere>
+  <iteminfo.prop.generic.amount>Amount</iteminfo.prop.generic.amount>
+  <iteminfo.prop.generic.primary>Primary</iteminfo.prop.generic.primary>
+  <iteminfo.prop.generic.secondary>Secondary</iteminfo.prop.generic.secondary>
+  <iteminfo.prop.generic.minamount>Min amount</iteminfo.prop.generic.minamount>
+  <iteminfo.prop.generic.maxamount>Max amount</iteminfo.prop.generic.maxamount>
+  <iteminfo.prop.generic.spawnprobability>Spawn probability</iteminfo.prop.generic.spawnprobability>
+  <iteminfo.prop.generic.texture>Texture</iteminfo.prop.generic.texture>
+  <iteminfo.prop.generic.sourcerect>Source rect</iteminfo.prop.generic.sourcerect>
+  <iteminfo.prop.generic.rotationanim>Rotation animation</iteminfo.prop.generic.rotationanim>
+  <iteminfo.prop.generic.rotation>Rotation</iteminfo.prop.generic.rotation>
+  <iteminfo.prop.generic.rotationspeed>Rotation speed</iteminfo.prop.generic.rotationspeed>
+  <iteminfo.prop.generic.restitution>Restitution</iteminfo.prop.generic.restitution>
+  <iteminfo.prop.generic.bodytype>Body type</iteminfo.prop.generic.bodytype>
+  <iteminfo.prop.generic.maxdensity>Max density</iteminfo.prop.generic.maxdensity>
+  <iteminfo.prop.generic.waterdragcoefficient>Water drag coefficient</iteminfo.prop.generic.waterdragcoefficient>
+  <iteminfo.prop.generic.maxcondition>Max condition</iteminfo.prop.generic.maxcondition>
+  <iteminfo.prop.generic.fadein>Fade in</iteminfo.prop.generic.fadein>
+  <iteminfo.prop.generic.allowedcontainertags>Allowed container tags</iteminfo.prop.generic.allowedcontainertags>
+  <iteminfo.prop.generic.usewhenattached>Use when attached</iteminfo.prop.generic.usewhenattached>
+  <iteminfo.prop.generic.identifier>Identifier</iteminfo.prop.generic.identifier>
+  <iteminfo.prop.generic.level>Level</iteminfo.prop.generic.level>
+  <iteminfo.prop.generic.rectheight>Rect height</iteminfo.prop.generic.rectheight>
+  <iteminfo.prop.generic.rectwidth>Rect width</iteminfo.prop.generic.rectwidth>
+  <iteminfo.prop.generic.spritecolor>Sprite color</iteminfo.prop.generic.spritecolor>
+  <iteminfo.prop.generic.spritedepth>Sprite depth</iteminfo.prop.generic.spritedepth>
+  <iteminfo.prop.generic.refreshrect>Refresh rect</iteminfo.prop.generic.refreshrect>
+
+
+  <iteminfo.prop.statuseffect.condition>Condition</iteminfo.prop.statuseffect.condition>
+  <iteminfo.prop.statuseffect.statuseffecttags>Tags</iteminfo.prop.statuseffect.statuseffecttags>
+
+  <!-- Neurotrauma script effects: branches and shared phrases -->
+  <iteminfo.nt.branch.req>Requires</iteminfo.nt.branch.req>
+  <iteminfo.nt.branch.use>On use</iteminfo.nt.branch.use>
+  <iteminfo.nt.branch.fail>On failure</iteminfo.nt.branch.fail>
+  <iteminfo.nt.branch.risk>Risk</iteminfo.nt.branch.risk>
+  <iteminfo.nt.branch.note>Note</iteminfo.nt.branch.note>
+  <iteminfo.nt.branch.clean>Clean wound</iteminfo.nt.branch.clean>
+  <iteminfo.nt.branch.field>Field treatment</iteminfo.nt.branch.field>
+  <iteminfo.nt.branch.noprep>Without preparation</iteminfo.nt.branch.noprep>
+  <iteminfo.nt.branch.extract>On removal</iteminfo.nt.branch.extract>
+  <iteminfo.nt.branch.transplant>On transplant</iteminfo.nt.branch.transplant>
+  <iteminfo.nt.branch.extra>Transplant result</iteminfo.nt.branch.extra>
+  <iteminfo.nt.branch.produce>Yields</iteminfo.nt.branch.produce>
+  <iteminfo.nt.branch.mode>Modes</iteminfo.nt.branch.mode>
+  <iteminfo.nt.branch.ifarrest>If in cardiac arrest</iteminfo.nt.branch.ifarrest>
+
+  <iteminfo.nt.shared.apply>apply</iteminfo.nt.shared.apply>
+  <iteminfo.nt.shared.remove>remove</iteminfo.nt.shared.remove>
+
+  <!-- Preconditions -->
+  <iteminfo.nt.req.nostasis>The patient is not in stasis</iteminfo.nt.req.nostasis>
+  <iteminfo.nt.req.canoperate>The patient is under analgesia or unconscious</iteminfo.nt.req.canoperate>
+  <iteminfo.nt.req.noincision>The limb has no surgical incision yet</iteminfo.nt.req.noincision>
+  <iteminfo.nt.req.incision>The limb has a surgical incision</iteminfo.nt.req.incision>
+  <iteminfo.nt.req.incision99>The limb has a full surgical incision</iteminfo.nt.req.incision99>
+  <iteminfo.nt.req.noclamp>The limb is not clamped yet</iteminfo.nt.req.noclamp>
+  <iteminfo.nt.req.clamp99>The limb bleeding is clamped</iteminfo.nt.req.clamp99>
+  <iteminfo.nt.req.noretract>The skin is not retracted yet</iteminfo.nt.req.noretract>
+  <iteminfo.nt.req.retracted>The skin is retracted</iteminfo.nt.req.retracted>
+  <iteminfo.nt.req.retract99>The skin is fully retracted</iteminfo.nt.req.retract99>
+  <iteminfo.nt.req.nodrill>The bone is not drilled yet</iteminfo.nt.req.nodrill>
+  <iteminfo.nt.req.drill99>The bone is fully drilled</iteminfo.nt.req.drill99>
+  <iteminfo.nt.req.sawedbones>The bone is sawed</iteminfo.nt.req.sawedbones>
+  <iteminfo.nt.req.torso>The limb is the torso</iteminfo.nt.req.torso>
+  <iteminfo.nt.req.head>The limb is the head</iteminfo.nt.req.head>
+  <iteminfo.nt.req.limb>The limb is an extremity</iteminfo.nt.req.limb>
+  <iteminfo.nt.req.limbslot>The matching limb slot is empty</iteminfo.nt.req.limbslot>
+  <iteminfo.nt.req.bandaged>The limb is bandaged</iteminfo.nt.req.bandaged>
+  <iteminfo.nt.req.nocast>The limb has no plaster cast</iteminfo.nt.req.nocast>
+  <iteminfo.nt.req.nosurgeryincision>The limb has no open incision</iteminfo.nt.req.nosurgeryincision>
+  <iteminfo.nt.req.spinalinjury>The patient has a spinal cord injury</iteminfo.nt.req.spinalinjury>
+  <iteminfo.nt.req.anesthesia15>Anesthesia is below 15</iteminfo.nt.req.anesthesia15>
+  <iteminfo.nt.req.aorticrupture>The patient has an aortic rupture</iteminfo.nt.req.aorticrupture>
+  <iteminfo.nt.req.human>The target is human</iteminfo.nt.req.human>
+  <iteminfo.nt.req.condition>The pack condition is above 0</iteminfo.nt.req.condition>
+  <iteminfo.nt.req.condition50>The analyzer condition is at least 50</iteminfo.nt.req.condition50>
+  <iteminfo.nt.req.bloodloss31>Blood loss is below 31</iteminfo.nt.req.bloodloss31>
+  <iteminfo.nt.req.collector>A blood collector or donor card is inside</iteminfo.nt.req.collector>
+  <iteminfo.nt.req.organinplace>The organ is still in place</iteminfo.nt.req.organinplace>
+  <iteminfo.nt.req.organremoved>The organ is removed or being replaced</iteminfo.nt.req.organremoved>
+
+  <!-- Additional notes -->
+  <iteminfo.nt.note.sawtorso>The torso and head cannot be sawed</iteminfo.nt.note.sawtorso>
+  <iteminfo.nt.note.consumealways>Consumed even when the conditions are not met</iteminfo.nt.note.consumealways>
+  <iteminfo.nt.note.reusabledurability>Consumes durability, reusable</iteminfo.nt.note.reusabledurability>
+  <iteminfo.nt.note.chanceconsume>Consumed with a chance</iteminfo.nt.note.chanceconsume>
+  <iteminfo.nt.note.cardiacarrestonly>Only triggers during cardiac arrest</iteminfo.nt.note.cardiacarrestonly>
+  <iteminfo.nt.note.shockdecay>Worsens while hemotransfusion shock lasts</iteminfo.nt.note.shockdecay>
+  <iteminfo.nt.note.overten>Applied over 10 seconds</iteminfo.nt.note.overten>
+  <iteminfo.nt.note.organdamageheal>Speeds up organ damage recovery</iteminfo.nt.note.organdamageheal>
+  <iteminfo.nt.note.lowerimmunity>Steadily lowers immunity</iteminfo.nt.note.lowerimmunity>
+  <iteminfo.nt.note.sepsischance>May cause sepsis at low skill</iteminfo.nt.note.sepsischance>
+  <iteminfo.nt.note.topup15>Tops up to 15 at most</iteminfo.nt.note.topup15>
+  <iteminfo.nt.note.bloodtypepack>Yields a blood pack matching the target blood type</iteminfo.nt.note.bloodtypepack>
+  <iteminfo.nt.note.tagscarried>The donor acid, alkali and sepsis tags carry over</iteminfo.nt.note.tagscarried>
+  <iteminfo.nt.note.donorcard>Turns the collector into a donor card of that type</iteminfo.nt.note.donorcard>
+  <iteminfo.nt.note.readout>Shows a blood report to the user</iteminfo.nt.note.readout>
+  <iteminfo.nt.note.conditioncost>Costs 5 durability per use</iteminfo.nt.note.conditioncost>
+  <iteminfo.nt.note.organextractstate>Becomes Removed at full damage, otherwise Replacing</iteminfo.nt.note.organextractstate>
+  <iteminfo.nt.note.organrejection>High immunity may cause organ rejection</iteminfo.nt.note.organrejection>
+  <iteminfo.nt.note.restore>Restores damage based on organ condition</iteminfo.nt.note.restore>
+  <iteminfo.nt.note.regenerate>Regrows the limb</iteminfo.nt.note.regenerate>
+  <iteminfo.nt.note.occupied>Blocked while the matching hand or leg slot is occupied</iteminfo.nt.note.occupied>
+  <iteminfo.nt.note.modes>Three modes: incision / clean / organ removal</iteminfo.nt.note.modes>
+  <iteminfo.nt.note.sameasadvscalpel>Incision mode works like the scalpel</iteminfo.nt.note.sameasadvscalpel>
+  <iteminfo.nt.note.sameastraumashears>Clean mode works like trauma shears</iteminfo.nt.note.sameastraumashears>
+  <iteminfo.nt.note.speedflex>Removal mode picks the scalpel for that limb</iteminfo.nt.note.speedflex>
+  <iteminfo.nt.note.modeswitch>Switches mode automatically after use</iteminfo.nt.note.modeswitch>
+  <iteminfo.nt.note.needretract99>Requires the skin to be fully retracted</iteminfo.nt.note.needretract99>
+  <iteminfo.nt.note.needwound>Or a gunshot or explosion wound on that limb</iteminfo.nt.note.needwound>
+
+  <!-- Neurotrauma / vanilla afflictions without an English fallback issue -->
+  <iteminfo.affliction.acidosis>Acidosis</iteminfo.affliction.acidosis>
+  <iteminfo.affliction.afadrenaline>Adrenaline</iteminfo.affliction.afadrenaline>
+  <iteminfo.affliction.afanaesthetic>Anaesthetics</iteminfo.affliction.afanaesthetic>
+  <iteminfo.affliction.afimmunosuppressant>Immunosuppressants</iteminfo.affliction.afimmunosuppressant>
+  <iteminfo.affliction.afringerssolution>Ringer's Solution</iteminfo.affliction.afringerssolution>
+  <iteminfo.affliction.afsaline>Saline</iteminfo.affliction.afsaline>
+  <iteminfo.affliction.afthiamine>Thiamine</iteminfo.affliction.afthiamine>
+  <iteminfo.affliction.alkalosis>Alkalosis</iteminfo.affliction.alkalosis>
+  <iteminfo.affliction.anesthesia>Anesthesia</iteminfo.affliction.anesthesia>
+  <iteminfo.affliction.balloonedaorta>Ballooned Aorta</iteminfo.affliction.balloonedaorta>
+  <iteminfo.affliction.bandaged>Bandaged</iteminfo.affliction.bandaged>
+  <iteminfo.affliction.bloodpressure>Blood Pressure</iteminfo.affliction.bloodpressure>
+  <iteminfo.affliction.brainremoved>Brain Removed</iteminfo.affliction.brainremoved>
+  <iteminfo.affliction.cardiacarrest>Cardiac Arrest</iteminfo.affliction.cardiacarrest>
+  <iteminfo.affliction.clampedbleeding>Clamped Bleeding</iteminfo.affliction.clampedbleeding>
+  <iteminfo.affliction.drilledbones>Drilled Bones</iteminfo.affliction.drilledbones>
+  <iteminfo.affliction.fibrillation>Irregular Heartbeat</iteminfo.affliction.fibrillation>
+  <iteminfo.affliction.foreignbody>Foreign Body</iteminfo.affliction.foreignbody>
+  <iteminfo.affliction.fracturedextremity>Fractured Limb</iteminfo.affliction.fracturedextremity>
+  <iteminfo.affliction.fracturedneck>Fractured Neck</iteminfo.affliction.fracturedneck>
+  <iteminfo.affliction.fracturedribs>Fractured Ribs</iteminfo.affliction.fracturedribs>
+  <iteminfo.affliction.fracturedskull>Fractured Skull</iteminfo.affliction.fracturedskull>
+  <iteminfo.affliction.heartdamage>Heart Damage</iteminfo.affliction.heartdamage>
+  <iteminfo.affliction.heartremoved>Heart Removed</iteminfo.affliction.heartremoved>
+  <iteminfo.affliction.heartswap>Replacing Heart</iteminfo.affliction.heartswap>
+  <iteminfo.affliction.hemotransfusionshock>Hemotransfusion Shock</iteminfo.affliction.hemotransfusionshock>
+  <iteminfo.affliction.intensepain>Intense Pain</iteminfo.affliction.intensepain>
+  <iteminfo.affliction.internalbleeding>Internal Bleeding</iteminfo.affliction.internalbleeding>
+  <iteminfo.affliction.kidneydamage>Kidney Damage</iteminfo.affliction.kidneydamage>
+  <iteminfo.affliction.kidneyremoved>Kidneys Removed</iteminfo.affliction.kidneyremoved>
+  <iteminfo.affliction.kidneyswap>Replacing Kidneys</iteminfo.affliction.kidneyswap>
+  <iteminfo.affliction.liverdamage>Liver Damage</iteminfo.affliction.liverdamage>
+  <iteminfo.affliction.liverremoved>Liver Removed</iteminfo.affliction.liverremoved>
+  <iteminfo.affliction.liverswap>Replacing Liver</iteminfo.affliction.liverswap>
+  <iteminfo.affliction.lungdamage>Lung Damage</iteminfo.affliction.lungdamage>
+  <iteminfo.affliction.lungremoved>Lungs Removed</iteminfo.affliction.lungremoved>
+  <iteminfo.affliction.lungswap>Replacing Lungs</iteminfo.affliction.lungswap>
+  <iteminfo.affliction.needlec>Needle</iteminfo.affliction.needlec>
+  <iteminfo.affliction.neurotrauma>Neurotrauma</iteminfo.affliction.neurotrauma>
+  <iteminfo.affliction.plastercast>Plaster Cast</iteminfo.affliction.plastercast>
+  <iteminfo.affliction.pneumothorax>Pneumothorax</iteminfo.affliction.pneumothorax>
+  <iteminfo.affliction.retractedskin>Retracted Skin</iteminfo.affliction.retractedskin>
+  <iteminfo.affliction.sawedbones>Bones Sawed</iteminfo.affliction.sawedbones>
+  <iteminfo.affliction.sepsis>Sepsis</iteminfo.affliction.sepsis>
+  <iteminfo.affliction.spinalcordinjury>Spinal Cord Injury</iteminfo.affliction.spinalcordinjury>
+  <iteminfo.affliction.stimulatedbonegrowth>Stimulated Bone Growth</iteminfo.affliction.stimulatedbonegrowth>
+  <iteminfo.affliction.surgeryincision>Surgery Incision</iteminfo.affliction.surgeryincision>
+  <iteminfo.affliction.suturedi>Stitched Incision</iteminfo.affliction.suturedi>
+  <iteminfo.affliction.tamponade>Cardiac Tamponade</iteminfo.affliction.tamponade>
+  <iteminfo.affliction.traumaticshock>Traumatic Shock</iteminfo.affliction.traumaticshock>
+  <iteminfo.nt.label.cleanreq>Cleaning requires</iteminfo.nt.label.cleanreq>
+  <iteminfo.nt.label.fieldreq>Field treatment requires</iteminfo.nt.label.fieldreq>
+</infotexts>

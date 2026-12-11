@@ -1,0 +1,48 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <NoWarn>$(NoWarn);MSB3277</NoWarn>
+    <Company>BaroMods</Company>
+    <Version>1.0.0</Version>
+    <GameDir Condition="'$(GameDir)' == '' and '$(BAROTRAUMA_DIR)' != ''">$(BAROTRAUMA_DIR)</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">$(MSBuildProgramFiles32)\Steam\steamapps\common\Barotrauma</GameDir>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="GameVersion" Value="1.15.34.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BarotraumaCore">
+      <HintPath>$(GameDir)\BarotraumaCore.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="XNATypes">
+      <HintPath>$(GameDir)\XNATypes.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="RejectStalePublicized" BeforeTargets="ResolveAssemblyReferences"
+          Condition="$([System.String]::Copy('$(GameDir)').Contains('Publicized'))">
+    <Error Text="GameDir must point at the game root, not a Publicized folder." />
+  </Target>
+
+  <Target Name="CheckGameDirExists" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(GameDir)\Barotrauma.dll')"
+           Text="Barotrauma game directory not found at '$(GameDir)'. Pass -p:GameDir=&quot;&lt;BarotraumaInstallDir&gt;&quot; or set BAROTRAUMA_DIR." />
+  </Target>
+</Project>

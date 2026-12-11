@@ -1,0 +1,29 @@
+# 构建产物：ClientProject/obj/、Package/bin/ 等由 build-and-package.ps1 生成，不入库。
+# Package/ 目录本身必须入库：filelist.xml、PluginInfo.xml、Texts/*.xml 是内容包定义，
+# 缺了它们克隆下来既装不了模组也跑不过打包断言；只有 Package/bin/ 被下面的 **/bin/ 规则排除。
+**/bin/
+**/obj/
+[Dd]ebug/
+[Rr]elease/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.DotSettings.user
+
+# NuGet
+*.nupkg
+*.snupkg
+
+# 调试与测试产物
+ItemInsight-dump.txt
+TestResults/
+*.trx
+
+# 本地开发规则与临时归档：这些只属于当前开发机，不随仓库分发。
+AGENTS.md
+.trash/
+.temp*/
+.tmp*/

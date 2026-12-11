@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PluginInfo notsyncedinmultiplayer="true">
+  <MainAssemblyInfo assemblypath="%ModDir%/bin/Client/ItemInsightClient.dll" platforms="Any" targets="Client" />
+</PluginInfo>

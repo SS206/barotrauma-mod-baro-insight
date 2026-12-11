@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>ItemInsightClient</AssemblyName>
+    <RootNamespace>ItemInsight</RootNamespace>
+    <DefineConstants>$(DefineConstants);CLIENT</DefineConstants>
+    <OutputPath>..\Package\bin\Client\</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Barotrauma">
+      <HintPath>$(GameDir)\Barotrauma.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Collections.Immutable">
+      <HintPath>$(GameDir)\System.Collections.Immutable.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Reflection.Metadata">
+      <HintPath>$(GameDir)\System.Reflection.Metadata.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MonoGame.Framework.Windows.NetStandard">
+      <HintPath>$(GameDir)\MonoGame.Framework.Windows.NetStandard.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\SharedSource\**\*.cs" LinkBase="SharedSource" />
+  </ItemGroup>
+</Project>
