@@ -85,14 +85,14 @@ internal static class ItemLevelExtractor
             InfoSection crafting = descriptor.GetOrAddSection(
                 Localization.Section("crafting"), SectionPriority.Crafting, SectionGate.ShiftHeld);
 
-            List<string> outputs = prefab.DeconstructItems
-                .Select(d => d.Amount > 1
-                    ? Localization.Item(d.ItemIdentifier) + " x" + ValueFormatter.Number(d.Amount)
-                    : Localization.Item(d.ItemIdentifier))
-                .Where(s => !string.IsNullOrWhiteSpace(s))
-                .ToList();
-
-            if (outputs.Count > 0) { crafting.Add(Localization.Field("deconstruct"), string.Join(ValueFormatter.ListSeparator, outputs)); }
+            if (!TryAddGeneProbabilities(prefab, crafting))
+            {
+                var outputs = prefab.DeconstructItems
+                    .Select(d => d.Amount > 1
+                        ? Localization.Item(d.ItemIdentifier) + " x" + ValueFormatter.Number(d.Amount)
+                        : Localization.Item(d.ItemIdentifier));
+                crafting.AddIfNotEmpty(Localization.Field("deconstruct"), ValueFormatter.JoinList(outputs));
+            }
         }
 
         // 反向数据：这个物品自己能被哪些东西拆出来，拆解表只记在产出侧。
@@ -103,6 +103,60 @@ internal static class ItemLevelExtractor
                 Localization.Section("crafting"), SectionPriority.Crafting, SectionGate.ShiftHeld);
             crafting.Add(Localization.Field("deconstructsource"), sources);
         }
+    }
+
+    // 单次抽取时，基因概率以整个配方为分母，强度概率只以该基因的总权重为分母。
+    private static bool TryAddGeneProbabilities(ItemPrefab prefab, InfoSection crafting)
+    {
+        if (prefab.Identifier != "geneticmaterial_unresearched" ||
+            !prefab.RandomDeconstructionOutput || prefab.RandomDeconstructionOutputAmount != 1)
+        {
+            return false;
+        }
+
+        var entries = prefab.DeconstructItems.Where(d => d.Commonness > 0f).ToList();
+        float total = entries.Sum(d => d.Commonness);
+        if (total <= 0f || !float.IsFinite(total) || entries.Any(d => d.CopyCondition)) { return false; }
+
+        var genes = entries.GroupBy(d => d.ItemIdentifier).Select(gene =>
+        {
+            float weight = gene.Sum(d => d.Commonness);
+            var tiers = gene.GroupBy(d => (d.OutConditionMin, d.OutConditionMax))
+                .OrderBy(t => t.Key.OutConditionMin).ThenBy(t => t.Key.OutConditionMax)
+                .Select(t => ValueFormatter.Range(ValueFormatter.Percent(t.Key.OutConditionMin),
+                    ValueFormatter.Percent(t.Key.OutConditionMax))
+                    + ValueFormatter.Note(ValueFormatter.Percent(t.Sum(d => d.Commonness) / weight)));
+            return (Name: GeneName(gene.Key), Chance: ValueFormatter.Percent(weight / total),
+                Strength: ValueFormatter.JoinList(tiers));
+        });
+
+        // 原版所有基因共用一组强度区间，只列一次。不同分布分别列在对应基因前。
+        crafting.Add(Localization.Field("genechance"));
+        foreach (var group in genes.GroupBy(gene => gene.Strength))
+        {
+            crafting.Add(Localization.Field("genestrength"), group.Key);
+            foreach (var gene in group)
+            {
+                crafting.Add(gene.Name, gene.Chance);
+            }
+        }
+        return true;
+    }
+
+    private static string GeneName(Identifier id)
+    {
+        // 原版物品名共用 [type] 模板，物种名由 GeneticMaterial 组件指定。
+        if (ItemPrefab.Prefabs.TryGet(id, out ItemPrefab? gene) && gene != null)
+        {
+            string? key = gene.ConfigElement?.GetChildElement("GeneticMaterial")?.GetAttributeString("nameidentifier", "");
+            if (!string.IsNullOrWhiteSpace(key))
+            {
+                string name = Localization.StripRichText(TextManager.Get(key).Value).Trim();
+                if (name.Length > 0) { return name; }
+                return id.Value;
+            }
+        }
+        return Localization.Item(id);
     }
 
     // 对齐原版 Fabricator 显示逻辑：优先 OverrideHeader，按标签声明时解析为对应物品名或标签翻译，避免裸 tag。

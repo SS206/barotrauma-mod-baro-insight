@@ -108,6 +108,8 @@
   <iteminfo.field.requiredmaterial>所需材料</iteminfo.field.requiredmaterial>
   <iteminfo.field.requireditem>需要</iteminfo.field.requireditem>
   <iteminfo.field.deconstruct>拆解产出</iteminfo.field.deconstruct>
+  <iteminfo.field.genechance>研究产出及概率</iteminfo.field.genechance>
+  <iteminfo.field.genestrength>以下基因的基础强度（概率）</iteminfo.field.genestrength>
   <iteminfo.field.deconstructsource>拆解来源</iteminfo.field.deconstructsource>
 
   <iteminfo.field.tags>标签</iteminfo.field.tags>

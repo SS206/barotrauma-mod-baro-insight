@@ -108,6 +108,8 @@
   <iteminfo.field.requiredmaterial>Materials</iteminfo.field.requiredmaterial>
   <iteminfo.field.requireditem>Requires</iteminfo.field.requireditem>
   <iteminfo.field.deconstruct>Deconstructs into</iteminfo.field.deconstruct>
+  <iteminfo.field.genechance>Research outcomes and chances</iteminfo.field.genechance>
+  <iteminfo.field.genestrength>Base strength for genes below (chance)</iteminfo.field.genestrength>
   <iteminfo.field.deconstructsource>Deconstructs from</iteminfo.field.deconstructsource>
 
   <iteminfo.field.tags>Tags</iteminfo.field.tags>
