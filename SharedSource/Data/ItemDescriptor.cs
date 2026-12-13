@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace ItemInsight.Data;
+namespace BaroInsight.Data;
 
 public enum LineKind
 {
@@ -82,7 +82,7 @@ public sealed class InfoLine
             // 若让 + 留在两段之间，渲染器会把它算进前一段的区间，变成和数值同色而看不清。
             if (builder.Length > 0)
             {
-                builder.Append("‖color:").Append(ItemInsightStyle.NeutralColor).Append("‖")
+                builder.Append("‖color:").Append(BaroInsightStyle.NeutralColor).Append("‖")
                        .Append(Sanitize(Separator)).Append("‖end‖");
             }
 
@@ -96,9 +96,9 @@ public sealed class InfoLine
 
     private static string ColorOf(LineKind kind) => kind switch
     {
-        LineKind.Positive => ItemInsightStyle.PositiveColor,
-        LineKind.Negative => ItemInsightStyle.NegativeColor,
-        _ => ItemInsightStyle.NeutralColor
+        LineKind.Positive => BaroInsightStyle.PositiveColor,
+        LineKind.Negative => BaroInsightStyle.NegativeColor,
+        _ => BaroInsightStyle.NeutralColor
     };
 
     // ‖ 是引擎的富文本定界符（必须保留），按它切分后靠奇偶配对标色；
@@ -187,7 +187,7 @@ public sealed class ItemDescriptor
     };
 }
 
-internal static class ItemInsightStyle
+internal static class BaroInsightStyle
 {
     public const string NeutralColor = "153,153,153,255";
     public const string PositiveColor = "96,222,146,255";

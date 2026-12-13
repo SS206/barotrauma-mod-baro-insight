@@ -6,7 +6,7 @@ using System.Text;
 using Barotrauma;
 using Microsoft.Xna.Framework;
 
-namespace ItemInsight.Data;
+namespace BaroInsight.Data;
 
 internal static class ValueFormatter
 {

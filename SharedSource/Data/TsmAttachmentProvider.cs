@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using Barotrauma;
 using Barotrauma.Items.Components;
-using static ItemInsight.Data.ValueFormatter;
+using static BaroInsight.Data.ValueFormatter;
 
-namespace ItemInsight.Data;
+namespace BaroInsight.Data;
 
 /// <summary>识别已加载的 TSMWeaponAttachment 配置。独立评估预览条件，避免读入持有者的实际状态。</summary>
 internal sealed class TsmAttachmentProvider : IRuntimeStatProvider

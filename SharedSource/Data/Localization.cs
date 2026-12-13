@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Barotrauma;
 
-namespace ItemInsight.Data;
+namespace BaroInsight.Data;
 
 internal static class Localization
 {

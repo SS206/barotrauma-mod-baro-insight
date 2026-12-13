@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Barotrauma;
 
-namespace ItemInsight.Data;
+namespace BaroInsight.Data;
 
 /// <summary>
 /// 治疗适用性的正向查询：物品能治哪些创伤、各自适配度多少。

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Barotrauma;
 
-namespace ItemInsight.Data;
+namespace BaroInsight.Data;
 
 /// <summary>
 /// 把精神创伤的物品效果表翻译成提示行。

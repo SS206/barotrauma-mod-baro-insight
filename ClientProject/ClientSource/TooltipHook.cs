@@ -1,8 +1,8 @@
 using System;
 using Barotrauma;
-using ItemInsight.Data;
+using BaroInsight.Data;
 
-namespace ItemInsight;
+namespace BaroInsight;
 
 internal static class TooltipHook
 {

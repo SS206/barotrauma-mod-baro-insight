@@ -5,7 +5,7 @@ using System.Xml.Linq;
 using Barotrauma;
 using Barotrauma.Items.Components;
 
-namespace ItemInsight.Data;
+namespace BaroInsight.Data;
 
 /// <summary>
 /// 把状态效果翻译成玩家关心的结果：治疗、增益、副作用、伤害、爆炸、解锁配方。

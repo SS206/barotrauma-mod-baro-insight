@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <AssemblyName>ItemInsightClient</AssemblyName>
-    <RootNamespace>ItemInsight</RootNamespace>
+    <AssemblyName>BaroInsightClient</AssemblyName>
+    <RootNamespace>BaroInsight</RootNamespace>
     <DefineConstants>$(DefineConstants);CLIENT</DefineConstants>
     <OutputPath>..\Package\bin\Client\</OutputPath>
   </PropertyGroup>

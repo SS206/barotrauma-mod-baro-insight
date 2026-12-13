@@ -7,7 +7,7 @@
 $ErrorActionPreference = "Stop"
 
 $scriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
-$slnPath = Join-Path $scriptRoot "ItemInsight.sln"
+$slnPath = Join-Path $scriptRoot "BaroInsight.sln"
 $packageDir = Join-Path $scriptRoot "Package"
 
 if ([string]::IsNullOrWhiteSpace($GameDir)) {
@@ -23,7 +23,7 @@ if ([string]::IsNullOrWhiteSpace($GameDir)) {
     }
 }
 
-Write-Host "[ItemInsight] Building solution ($Configuration) with GameDir=$GameDir"
+Write-Host "[BaroInsight] Building solution ($Configuration) with GameDir=$GameDir"
 & dotnet build $slnPath -c $Configuration "-p:GameDir=$GameDir"
 if ($LASTEXITCODE -ne 0) {
     throw "dotnet build failed with exit code $LASTEXITCODE"
@@ -34,7 +34,7 @@ $expectedFiles = @(
     (Join-Path $packageDir "PluginInfo.xml"),
     (Join-Path $packageDir "Texts\iteminfo.en.xml"),
     (Join-Path $packageDir "Texts\iteminfo.zh.xml"),
-    (Join-Path $packageDir "bin\Client\ItemInsightClient.dll")
+    (Join-Path $packageDir "bin\Client\BaroInsightClient.dll")
 )
 
 foreach ($file in $expectedFiles) {
@@ -56,7 +56,7 @@ $entries = @($filelist.contentpackage.ChildNodes | Where-Object { $_.NodeType -e
 if ($entries.Count -ne $requiredEntries.Count -or (Compare-Object $requiredEntries $entries -CaseSensitive)) {
     throw "filelist.xml must reference PluginInfo.xml and both text files exactly once."
 }
-Write-Host "[ItemInsight] filelist.xml entries verified"
+Write-Host "[BaroInsight] filelist.xml entries verified"
 
 $pluginInfo = [xml](Get-Content -LiteralPath (Join-Path $packageDir "PluginInfo.xml") -Raw -Encoding UTF8)
 if ($pluginInfo.PluginInfo.notsyncedinmultiplayer -ne "true") {
@@ -64,17 +64,17 @@ if ($pluginInfo.PluginInfo.notsyncedinmultiplayer -ne "true") {
 }
 $assemblyInfos = @($pluginInfo.SelectNodes("/PluginInfo/MainAssemblyInfo"))
 if ($assemblyInfos.Count -ne 1 -or $assemblyInfos[0].targets -ne "Client" -or
-    $assemblyInfos[0].assemblypath -cne "%ModDir%/bin/Client/ItemInsightClient.dll") {
-    throw "PluginInfo.xml must target Client with exactly one assembly at %ModDir%/bin/Client/ItemInsightClient.dll."
+    $assemblyInfos[0].assemblypath -cne "%ModDir%/bin/Client/BaroInsightClient.dll") {
+    throw "PluginInfo.xml must target Client with exactly one assembly at %ModDir%/bin/Client/BaroInsightClient.dll."
 }
-Write-Host "[ItemInsight] PluginInfo.xml verified: client-only, not synced in multiplayer"
+Write-Host "[BaroInsight] PluginInfo.xml verified: client-only, not synced in multiplayer"
 
 $serverDir = Join-Path $packageDir "bin\Server"
 if (Test-Path -LiteralPath $serverDir) {
     throw "Unexpected Server directory found in client-only package: $serverDir"
 }
 
-$dllPath = Join-Path $packageDir "bin\Client\ItemInsightClient.dll"
+$dllPath = Join-Path $packageDir "bin\Client\BaroInsightClient.dll"
 $dllBytes = [System.IO.File]::ReadAllBytes($dllPath)
 $dllText = [System.Text.Encoding]::UTF8.GetString($dllBytes)
 foreach ($marker in @("BaroMods", "GameVersion")) {
@@ -82,7 +82,7 @@ foreach ($marker in @("BaroMods", "GameVersion")) {
         throw "Assembly metadata '$marker' missing from $dllPath"
     }
 }
-Write-Host "[ItemInsight] Assembly metadata verified"
+Write-Host "[BaroInsight] Assembly metadata verified"
 
 # 代码里所有查表都走 "iteminfo." 前缀，标签少写前缀会导致界面直接显示成标识符本身。
 $textDir = Join-Path $packageDir "Texts"
@@ -138,7 +138,7 @@ foreach ($textFile in @("iteminfo.en.xml", "iteminfo.zh.xml")) {
         throw "$textFile/iteminfo.separator must be ASCII, found: $($separator.InnerText)"
     }
 }
-Write-Host "[ItemInsight] Numeric symbol tags verified: ASCII only"
+Write-Host "[BaroInsight] Numeric symbol tags verified: ASCII only"
 
 # component.* 的兜底值是 XML 元素名本身，漏一个就会让中文界面冒出英文类名。
 # 这里扫游戏物品目录里真实出现的组件元素名，逐个要求有标签；游戏目录不可用时跳过。
@@ -173,9 +173,9 @@ if (Test-Path -LiteralPath $itemsDir) {
     if ($untranslated.Count -gt 0) {
         throw "$($untranslated.Count) component(s) have no iteminfo.component.* tag and would show a raw element name: $($untranslated -join ', ')"
     }
-    Write-Host "[ItemInsight] Component tags verified: all $($used.Count) component elements translated"
+    Write-Host "[BaroInsight] Component tags verified: all $($used.Count) component elements translated"
 } else {
-    Write-Host "[ItemInsight] Component tags skipped: game content not found at $itemsDir"
+    Write-Host "[BaroInsight] Component tags skipped: game content not found at $itemsDir"
 }
 
 # 层级分隔符必须与行内并列的 " | " 不同，否则玩家无法从字符上区分这两种语义。
@@ -199,7 +199,7 @@ foreach ($tag in $profileTags) {
 if ($missingProfileTags.Count -gt 0) {
     throw "$($missingProfileTags.Count) Neurotrauma script tag(s) have no text entry: $($missingProfileTags -join ', ')"
 }
-Write-Host "[ItemInsight] Neurotrauma script tags verified: $($profileTags.Count) tags present in both languages"
+Write-Host "[BaroInsight] Neurotrauma script tags verified: $($profileTags.Count) tags present in both languages"
 
 # 效果表按 identifier 硬编码，拼错不会有任何运行时反馈。
 # 校验依据是该模组自己的内容 XML：表中的每个 identifier 都必须真的存在于精神创伤包里。
@@ -231,20 +231,20 @@ if ($ntXmlIds.Count -gt 0) {
     if ($unknownIds.Count -gt 0) {
         throw "$($unknownIds.Count) identifier(s) in the Neurotrauma effect table do not exist in that mod: $($unknownIds -join ', ')"
     }
-    Write-Host "[ItemInsight] Neurotrauma effect table verified: $($tableIds.Count) identifiers all present in the mod's XML"
+    Write-Host "[BaroInsight] Neurotrauma effect table verified: $($tableIds.Count) identifiers all present in the mod's XML"
 } else {
-    Write-Host "[ItemInsight] Neurotrauma effect table skipped: Neurotrauma package not found under $workshopRoot"
+    Write-Host "[BaroInsight] Neurotrauma effect table skipped: Neurotrauma package not found under $workshopRoot"
 }
 
-Write-Host "[ItemInsight] Text tags verified: $($tagSets['iteminfo.en.xml'].Count) prefixed tags, both files consistent"
+Write-Host "[BaroInsight] Text tags verified: $($tagSets['iteminfo.en.xml'].Count) prefixed tags, both files consistent"
 
-Write-Host "[ItemInsight] Package verified at $packageDir"
+Write-Host "[BaroInsight] Package verified at $packageDir"
 
 if ($DeployToLocalMods) {
-    $targetDir = Join-Path $GameDir "LocalMods\ItemInsight"
+    $targetDir = Join-Path $GameDir "LocalMods\BaroInsight"
     if (-not (Test-Path -LiteralPath $targetDir)) {
         New-Item -ItemType Directory -Path $targetDir -Force | Out-Null
     }
     Copy-Item -Path (Join-Path $packageDir "*") -Destination $targetDir -Recurse -Force
-    Write-Host "[ItemInsight] Deployed to $targetDir"
+    Write-Host "[BaroInsight] Deployed to $targetDir"
 }

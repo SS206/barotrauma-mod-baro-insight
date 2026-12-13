@@ -19,6 +19,7 @@
 
 # 调试与测试产物
 ItemInsight-dump.txt
+BaroInsight-dump.txt
 TestResults/
 *.trx
 

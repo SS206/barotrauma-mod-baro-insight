@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Barotrauma;
 
-namespace ItemInsight.Data;
+namespace BaroInsight.Data;
 
 /// <summary>
 /// 弹药箱并不真的装几百发子弹，而是每次使用扣一点耐久并生成一发，耐久归零即视为用尽。

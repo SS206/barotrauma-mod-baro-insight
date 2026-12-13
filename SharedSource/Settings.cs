@@ -1,7 +1,7 @@
 using Barotrauma;
 using Barotrauma.Plugins;
 
-namespace ItemInsight;
+namespace BaroInsight;
 
 internal static class Settings
 {

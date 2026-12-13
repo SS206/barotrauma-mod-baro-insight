@@ -1,7 +1,7 @@
 using Barotrauma;
 using Barotrauma.Items.Components;
 
-namespace ItemInsight.Data;
+namespace BaroInsight.Data;
 
 internal static class DescriptorBuilder
 {

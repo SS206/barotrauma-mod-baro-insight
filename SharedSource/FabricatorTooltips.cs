@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Barotrauma;
-using ItemInsight.Data;
+using BaroInsight.Data;
 
-namespace ItemInsight;
+namespace BaroInsight;
 
 /// <summary>
 /// 为使用 GUIFrame 和 FabricationRecipe 的制作台配方行按需补充提示。

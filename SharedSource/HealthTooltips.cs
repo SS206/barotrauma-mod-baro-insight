@@ -3,10 +3,10 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using Barotrauma;
-using ItemInsight.Data;
+using BaroInsight.Data;
 using Microsoft.Xna.Framework;
 
-namespace ItemInsight;
+namespace BaroInsight;
 
 internal static class HealthTooltips
 {
@@ -193,7 +193,7 @@ internal static class HealthTooltips
         void Header(string title)
         {
             if (result.Length > 0) { result.Append('\n'); }
-            result.Append("‖color:").Append(ItemInsightStyle.HeaderColor).Append("‖-- ")
+            result.Append("‖color:").Append(BaroInsightStyle.HeaderColor).Append("‖-- ")
                 .Append(Localization.StripRichText(title)).Append(" --‖end‖");
         }
     }

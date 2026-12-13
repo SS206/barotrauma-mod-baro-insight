@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Barotrauma;
 
-namespace ItemInsight.Data;
+namespace BaroInsight.Data;
 
 public readonly struct AfflictionInfo
 {

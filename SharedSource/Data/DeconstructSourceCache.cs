@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Barotrauma;
 
-namespace ItemInsight.Data;
+namespace BaroInsight.Data;
 
 /// <summary>
 /// 「这个物品能从哪里拆出来」的反向索引。游戏只有正向数据：每个原型声明自己拆解产出什么，

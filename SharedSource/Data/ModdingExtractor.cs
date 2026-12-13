@@ -3,7 +3,7 @@ using System.Linq;
 using Barotrauma;
 using Barotrauma.Items.Components;
 
-namespace ItemInsight.Data;
+namespace BaroInsight.Data;
 
 /// <summary>
 /// 模组信息段落：列出组件序列化属性和按触发方式整理的状态效果摘要，供作者排查 XML，普通玩家不需要。

@@ -1,7 +1,7 @@
 using Barotrauma;
 using Barotrauma.Plugins;
 
-namespace ItemInsight;
+namespace BaroInsight;
 
 public sealed class Plugin : IBarotraumaPlugin
 {
@@ -22,7 +22,7 @@ public sealed class Plugin : IBarotraumaPlugin
         hooks?.RegisterHook<PluginOnPostUpdateDelegate>(HealthTooltips.Poll);
         hooks?.RegisterHook<PluginOnPostUpdateDelegate>(OnPostUpdate);
         hooks?.RegisterHook<PluginOnPostUpdateDelegate>(FabricatorTooltips.Poll);
-        console?.NewMessage("[ItemInsight] Loaded (v1.0.0)", Microsoft.Xna.Framework.Color.Lime);
+        console?.NewMessage("[BaroInsight] Loaded (v1.0.0)", Microsoft.Xna.Framework.Color.Lime);
     }
 
     // 商店列表不走槽位提示，只能在主循环里按悬停按需补全。

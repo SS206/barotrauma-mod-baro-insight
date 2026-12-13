@@ -4,9 +4,9 @@ using System.Linq;
 using System.Reflection;
 using Barotrauma;
 using Barotrauma.Items.Components;
-using static ItemInsight.Data.ValueFormatter;
+using static BaroInsight.Data.ValueFormatter;
 
-namespace ItemInsight.Data;
+namespace BaroInsight.Data;
 
 /// <summary>预览只依赖物品。角色条件固定为站立、可以跑动、无交互。</summary>
 internal sealed class RuntimeItemContext

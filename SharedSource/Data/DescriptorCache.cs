@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 using Barotrauma;
 using Barotrauma.Items.Components;
 
-namespace ItemInsight.Data;
+namespace BaroInsight.Data;
 
 /// <summary>原型缓存静态预览，实例缓存仅在显示所依赖的数据相同时复用。</summary>
 internal static class DescriptorCache

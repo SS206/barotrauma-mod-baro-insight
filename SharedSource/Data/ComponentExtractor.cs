@@ -5,7 +5,7 @@ using System.Linq;
 using Barotrauma;
 using Barotrauma.Items.Components;
 
-namespace ItemInsight.Data;
+namespace BaroInsight.Data;
 
 /// <summary>
 /// 按组件类型输出玩家实际会用来做判断的数值。不认识的技术字段一律不在此处输出，交给模组信息段落。

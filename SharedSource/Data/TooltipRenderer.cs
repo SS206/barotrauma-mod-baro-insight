@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Text;
 using Barotrauma;
 
-namespace ItemInsight.Data;
+namespace BaroInsight.Data;
 
 internal static class TooltipRenderer
 {
@@ -73,7 +73,7 @@ internal static class TooltipRenderer
             if (sectionLines.Count == 0) { continue; }
 
             if (builder.Length > 0) { builder.Append('\n'); }
-            builder.Append("‖color:").Append(ItemInsightStyle.HeaderColor).Append("‖-- ").Append(section.Title).Append(" --‖end‖");
+            builder.Append("‖color:").Append(BaroInsightStyle.HeaderColor).Append("‖-- ").Append(section.Title).Append(" --‖end‖");
             foreach (string sectionLine in sectionLines)
             {
                 builder.Append('\n').Append(sectionLine);
@@ -85,7 +85,7 @@ internal static class TooltipRenderer
         if (dropped > 0)
         {
             builder.Append('\n')
-                   .Append("  ‖color:").Append(ItemInsightStyle.NeutralColor).Append("‖")
+                   .Append("  ‖color:").Append(BaroInsightStyle.NeutralColor).Append("‖")
                    .Append(Localization.Format("morelines", "(+[count] more)", ("count", ValueFormatter.Number(dropped))))
                    .Append("‖end‖");
         }

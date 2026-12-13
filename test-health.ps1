@@ -4,9 +4,9 @@ param([string]$GameDir = $env:BAROTRAUMA_DIR)
 $ErrorActionPreference = "Stop"
 if (!$GameDir) { $GameDir = Join-Path ${env:ProgramFiles(x86)} 'Steam/steamapps/common/Barotrauma' }
 [void][Reflection.Assembly]::LoadFrom((Join-Path $GameDir 'Barotrauma.dll'))
-$plugin = [Reflection.Assembly]::LoadFrom((Join-Path $PSScriptRoot 'Package/bin/Client/ItemInsightClient.dll'))
-$extractor = $plugin.GetType('ItemInsight.Data.AfflictionEffectExtractor', $true)
-$render = $plugin.GetType('ItemInsight.HealthTooltips', $true).GetMethod('Render', [Reflection.BindingFlags]'Static,NonPublic')
+$plugin = [Reflection.Assembly]::LoadFrom((Join-Path $PSScriptRoot 'Package/bin/Client/BaroInsightClient.dll'))
+$extractor = $plugin.GetType('BaroInsight.Data.AfflictionEffectExtractor', $true)
+$render = $plugin.GetType('BaroInsight.HealthTooltips', $true).GetMethod('Render', [Reflection.BindingFlags]'Static,NonPublic')
 $tooltip = [Barotrauma.CharacterHealth].GetField('afflictionTooltip', 'Instance,NonPublic')
 if ($tooltip.FieldType -ne [Barotrauma.GUIListBox]) { throw 'Health tooltip API changed' }
 
@@ -108,6 +108,6 @@ foreach ($part in 'ImmuneToPressure', '+15', '+20%', '5s', 'x0.6') { Assert-Text
 if ((Get-HealthText $sample 40 $false).Contains('5s')) { throw 'Inactive periodic effect shown' }
 $empty = [System.Xml.Linq.XElement]::Parse('<Affliction><Effect minstrength="0" maxstrength="100"/></Affliction>')
 if (Get-HealthText $empty 25 $true) { throw 'Empty tooltip header' }
-$formatter = $plugin.GetType('ItemInsight.Data.ValueFormatter').GetMethod('SignedAmount')
+$formatter = $plugin.GetType('BaroInsight.Data.ValueFormatter').GetMethod('SignedAmount')
 Assert-Text ($formatter.Invoke($null, @([single]-0.0025))) '-0.0025'
 Write-Host 'Health tooltip offline checks passed.'

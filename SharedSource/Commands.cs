@@ -3,9 +3,9 @@ using System.Linq;
 using System.Text;
 using Barotrauma;
 using Barotrauma.Plugins;
-using ItemInsight.Data;
+using BaroInsight.Data;
 
-namespace ItemInsight;
+namespace BaroInsight;
 
 internal static class Commands
 {
@@ -14,8 +14,8 @@ internal static class Commands
     public static void Register(IDebugConsole? debugConsole)
     {
         console = debugConsole;
-        console?.RegisterCommand("iteminfo.dump", "Prints the ItemInsight descriptor for the selected item.", CommandFlags.DoNotRelayToServer, OnDump);
-        console?.RegisterCommand("iteminfo.dumpall", "Writes ItemInsight descriptors for all loaded items to ItemInsight-dump.txt.", CommandFlags.DoNotRelayToServer, OnDumpAll);
+        console?.RegisterCommand("iteminfo.dump", "Prints the BaroInsight descriptor for the selected item.", CommandFlags.DoNotRelayToServer, OnDump);
+        console?.RegisterCommand("iteminfo.dumpall", "Writes BaroInsight descriptors for all loaded items to BaroInsight-dump.txt.", CommandFlags.DoNotRelayToServer, OnDumpAll);
     }
 
     public static void Deregister(IDebugConsole? debugConsole)
@@ -26,7 +26,7 @@ internal static class Commands
     }
 
     public static void ReportError(Exception e)
-        => console?.NewMessage($"[ItemInsight] {e.GetType().Name}: {e.Message}", Microsoft.Xna.Framework.Color.Red);
+        => console?.NewMessage($"[BaroInsight] {e.GetType().Name}: {e.Message}", Microsoft.Xna.Framework.Color.Red);
 
     private static void OnDump(string[] args)
     {
@@ -35,7 +35,7 @@ internal static class Commands
         Item? item = Character.Controlled?.SelectedItem;
         if (item?.Prefab == null)
         {
-            console.NewMessage("[ItemInsight] No item selected.", Microsoft.Xna.Framework.Color.Yellow);
+            console.NewMessage("[BaroInsight] No item selected.", Microsoft.Xna.Framework.Color.Yellow);
             return;
         }
 
@@ -63,19 +63,19 @@ internal static class Commands
 
         try
         {
-            System.IO.File.WriteAllText("ItemInsight-dump.txt", builder.ToString());
-            console.NewMessage($"[ItemInsight] Dumped {count} items to ItemInsight-dump.txt", Microsoft.Xna.Framework.Color.Lime);
+            System.IO.File.WriteAllText("BaroInsight-dump.txt", builder.ToString());
+            console.NewMessage($"[BaroInsight] Dumped {count} items to BaroInsight-dump.txt", Microsoft.Xna.Framework.Color.Lime);
         }
         catch (Exception e)
         {
-            console.NewMessage($"[ItemInsight] Failed to write dump: {e.Message}", Microsoft.Xna.Framework.Color.Red);
+            console.NewMessage($"[BaroInsight] Failed to write dump: {e.Message}", Microsoft.Xna.Framework.Color.Red);
         }
     }
 
     private static string Format(Item item)
     {
         var builder = new StringBuilder();
-        builder.AppendLine($"[ItemInsight] {item.Prefab.Identifier}");
+        builder.AppendLine($"[BaroInsight] {item.Prefab.Identifier}");
 
         Append(builder, DescriptorBuilder.Build(item, modding: false), "short");
         Append(builder, DescriptorBuilder.Build(item, modding: true), "modding");

@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Barotrauma;
-using static ItemInsight.Data.ValueFormatter;
+using static BaroInsight.Data.ValueFormatter;
 using Effect = Barotrauma.AfflictionPrefab.Effect;
 
-namespace ItemInsight.Data;
+namespace BaroInsight.Data;
 
 internal static class AfflictionEffectExtractor
 {

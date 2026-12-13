@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Barotrauma;
-using ItemInsight.Data;
+using BaroInsight.Data;
 
-namespace ItemInsight;
+namespace BaroInsight;
 
 /// <summary>
 /// 商店买/卖列表用的是 ItemPrefab 而不是 Item 实例，走不到槽位提示钩子，

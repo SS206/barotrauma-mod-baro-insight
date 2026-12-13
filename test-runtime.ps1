@@ -5,8 +5,8 @@ $ErrorActionPreference = 'Stop'
 if (!$GameDir) { $GameDir = Join-Path ${env:ProgramFiles(x86)} 'Steam/steamapps/common/Barotrauma' }
 if (!$TsmDir) { $TsmDir = Join-Path $GameDir '../../workshop/content/602960/2852411866' }
 [void][Reflection.Assembly]::LoadFrom((Join-Path $GameDir 'Barotrauma.dll'))
-$assembly = [Reflection.Assembly]::LoadFrom((Join-Path $PSScriptRoot 'Package/bin/Client/ItemInsightClient.dll'))
-$reader = $assembly.GetType('ItemInsight.Data.RuntimeItemReader', $true)
+$assembly = [Reflection.Assembly]::LoadFrom((Join-Path $PSScriptRoot 'Package/bin/Client/BaroInsightClient.dll'))
+$reader = $assembly.GetType('BaroInsight.Data.RuntimeItemReader', $true)
 function New-Detached([type]$type) {
     [Runtime.CompilerServices.RuntimeHelpers]::GetUninitializedObject($type)
 }
@@ -97,10 +97,10 @@ Assert-Preview $initial 'field.spread' '10°'
 Assert-Preview $initial 'field.interval' '1s'
 if (!$initial.Matches((Read-Preview $root))) { throw 'Unstable preview' }
 
-$cache = $assembly.GetType('ItemInsight.Data.DescriptorCache')
+$cache = $assembly.GetType('BaroInsight.Data.DescriptorCache')
 $entry = $cache.GetNestedType('CachedEntry',48)
 $fingerprint = $cache.GetMethod('ComputeFingerprint',[Reflection.BindingFlags]'NonPublic,Static').Invoke($null,@($root))
-$descriptor = [Activator]::CreateInstance($assembly.GetType('ItemInsight.Data.ItemDescriptor'))
+$descriptor = [Activator]::CreateInstance($assembly.GetType('BaroInsight.Data.ItemDescriptor'))
 $baseline = [Activator]::CreateInstance($entry, @($false,$fingerprint,$initial,$descriptor))
 $cache.GetField('instanceCache',40).GetValue($null).Add($root,$baseline)
 $needsRefresh = $cache.GetMethod('NeedsRefresh')
@@ -205,7 +205,7 @@ Assert-Preview $assigned 'previewPart' 'field.penetration 18%'
 $effects.Clear()
 Set-TestField $component '<Penetration>k__BackingField' ([single]0)
 
-$display = [Activator]::CreateInstance($assembly.GetType('ItemInsight.Data.ItemDescriptor'))
+$display = [Activator]::CreateInstance($assembly.GetType('BaroInsight.Data.ItemDescriptor'))
 $preview.Append($root.Prefab, $display)
 if ($display.OrderedSections($false,$false).Title -contains 'runtime.sources') { throw 'Shift details leaked' }
 if ($display.OrderedSections($true,$false).Title -notcontains 'runtime.conditions') { throw 'Shift detail missing' }
@@ -228,7 +228,7 @@ if (!$vanilla) { throw 'No vanilla fixtures found' }
 Write-Host "Vanilla component definitions checked: $vanilla"
 
 if (Test-Path -LiteralPath $TsmDir) {
-    $provider = $assembly.GetType('ItemInsight.Data.TsmAttachmentProvider')
+    $provider = $assembly.GetType('BaroInsight.Data.TsmAttachmentProvider')
     $ruleCount = 0
     $emptyCount = 0
     foreach ($file in Get-ChildItem (Join-Path $TsmDir 'items/weapons') -Recurse -Filter '*.xml') {

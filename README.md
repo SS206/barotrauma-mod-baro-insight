@@ -1,6 +1,8 @@
-# Item Insight
+# Baro Insight · 渊深洞察
 
-Item Insight 为《潜渊症》（Barotrauma）的物品提示追加属性、效果和配方信息。把鼠标移到物品上即可查看，按住**情境命令键**（默认 Shift）展开制造和拆解信息。改过键位时，使用游戏中绑定的按键。
+[创意工坊双语介绍](docs/WORKSHOP.md) · [发布素材与同步说明](docs/RELEASE.md)
+
+Baro Insight 为《潜渊症》（Barotrauma）的物品提示追加属性、效果和配方信息。把鼠标移到物品上即可查看，按住**情境命令键**（默认 Shift）展开制造和拆解信息。改过键位时，使用游戏中绑定的按键。
 
 当前内容包版本为 **1.0.0**，目标游戏版本为 **1.15.34.1**。插件采用原生 C# 接口，只有客户端程序集。设置保存在客户端，插件不发送网络消息，不修改存档。界面文本提供简体中文和英文。
 
@@ -26,7 +28,6 @@ Item Insight 为《潜渊症》（Barotrauma）的物品提示追加属性、效
 
 ## 怎样读提示
 
-- **未鉴定遗传物质**按住情境键可查看研究站的候选基因。每个基因旁是抽中它的概率，上方的强度区间和括号内的概率表示抽中该基因后落入各档的机会。原版 12 种基因各约 8.33%，基础强度为 10%～20%、20%～40%、40%～60% 的概率分别为 50%、33.33%、16.67%。这些数值来自已加载的单抽配方，假设所有候选均满足条件，不计天赋或脚本修正。本次结果在研究完成时才抽取。
 - **效果**按数据区分治疗、增益和副作用。同名创伤可以合并显示，例如 `3000 (+1500/20%)` 表示基础值 3000，有 20% 的概率额外增加 1500。相同半径的爆炸效果合并，纯视觉效果会被过滤。
 - **可治疗创伤**按配置中的治疗适配度降序排列。这里的数值代表适配度，实际恢复量还取决于效果配置和触发条件。
 - **散布**以度为单位，按熟练与未熟练两个配置值的平均值预览。物品栏中的弹药散布单独列出。
@@ -51,8 +52,8 @@ Item Insight 为《潜渊症》（Barotrauma）的物品提示追加属性、效
 ## 安装与更新
 
 1. 准备已经构建的内容包。从源码安装时，先执行下方的构建命令。
-2. 将 `Package` **目录中的内容**复制到 `<游戏目录>\LocalMods\ItemInsight\`。确认 `filelist.xml` 直接位于 `ItemInsight` 目录下，且存在 `bin\Client\ItemInsightClient.dll`。
-3. 启动或重启游戏，在模组列表启用 **Item Insight**。如出现代码模组确认提示，请先核对来源。
+2. 将 `Package` **目录中的内容**复制到 `<游戏目录>\LocalMods\BaroInsight\`。确认 `filelist.xml` 直接位于 `BaroInsight` 目录下，且存在 `bin\Client\BaroInsightClient.dll`。
+3. 启动或重启游戏，在模组列表启用 **Baro Insight**。如出现代码模组确认提示，请先核对来源。
 
 ## 设置与调试
 
@@ -66,7 +67,7 @@ Item Insight 为《潜渊症》（Barotrauma）的物品提示追加属性、效
 两个控制台命令都在本地执行，分别生成普通和模组信息两份描述，包含情境键展开项，不受界面 24 条限制。
 
 - `iteminfo.dump` 输出受控角色当前选中的物品。仅将鼠标悬停在槽位、商品或配方上不会选中物品。出现 `No item selected.` 时，请先让角色选中一个可交互物品。
-- `iteminfo.dumpall` 遍历当前已加载的物品实例，同种物品可以出现多次。它会**覆盖**游戏进程工作目录下的 `ItemInsight-dump.txt`。导出可能包含其他模组的组件属性，分享前请检查内容。
+- `iteminfo.dumpall` 遍历当前已加载的物品实例，同种物品可以出现多次。它会**覆盖**游戏进程工作目录下的 `BaroInsight-dump.txt`。导出可能包含其他模组的组件属性，分享前请检查内容。
 
 ## 从源码构建
 
@@ -78,11 +79,11 @@ Item Insight 为《潜渊症》（Barotrauma）的物品提示追加属性、效
 # 编译并检查 Package
 .\build-and-package.ps1 -Configuration Release
 
-# 编译、检查并覆盖复制到游戏的 LocalMods\ItemInsight
+# 编译、检查并覆盖复制到游戏的 LocalMods\BaroInsight
 .\build-and-package.ps1 -GameDir "<游戏目录>" -DeployToLocalMods
 
 # 仅编译，跳过打包检查
-dotnet build ItemInsight.sln -c Release -p:GameDir="<游戏目录>"
+dotnet build BaroInsight.sln -c Release -p:GameDir="<游戏目录>"
 ```
 
 [构建脚本](build-and-package.ps1) 在 `Package\bin\Client\` 生成 DLL，检查包内必需文件、清单路径、客户端目标、程序集标记及双语标签。脚本不会生成 ZIP。找到游戏物品 XML 时会检查组件译名，找到对应创意工坊 XML 时会核对 Neurotrauma 物品标识符。日志中的 `skipped` 表示该项未验证。

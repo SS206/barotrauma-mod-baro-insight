@@ -4,7 +4,7 @@ using System.Linq;
 using Barotrauma;
 using Barotrauma.Items.Components;
 
-namespace ItemInsight.Data;
+namespace BaroInsight.Data;
 
 /// <summary>
 /// 实例预览先查询游戏选中的弹丸。静态预览沿容器与生成配置查找弹丸原型。
