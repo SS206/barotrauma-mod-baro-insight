@@ -108,7 +108,8 @@ internal static class ComponentExtractor
         switch (component)
         {
             case Turret turret: ExtractTurret(turret, descriptor, basic); return;
-            case RangedWeapon ranged: ExtractRangedWeapon(ranged, descriptor, basic); return;
+            // 实例预览已由 DescriptorBuilder 统一写入。
+            case RangedWeapon ranged: ExtractPower(ranged.Item, basic); return;
             case Projectile projectile: ExtractProjectile(projectile, descriptor, basic); return;
             case ItemContainer container: ExtractContainer(container, descriptor); return;
             case PowerContainer power: ExtractPowerContainer(power, basic); return;
@@ -478,7 +479,7 @@ internal static class ComponentExtractor
             regions += " (" + string.Join(", ", nonFullSectors) + ")";
         }
 
-        section.Add(Localization.Field("coverage"), regions);
+        section.Add(Localization.Field("coverage"), regions, LineKind.Positive);
     }
 
     private static bool TryParseArmorSector(string raw, out float minDeg, out float maxDeg)
@@ -627,7 +628,7 @@ internal static class ComponentExtractor
         }
     }
 
-    private static void ExtractAcceptedAmmo(ItemPrefab prefab, ItemDescriptor descriptor)
+    internal static void ExtractAcceptedAmmo(ItemPrefab prefab, ItemDescriptor descriptor)
     {
         List<string> names = ProjectileResolver.AcceptedAmmo(prefab)
             .Select(p => Localization.Item(p.Identifier))
@@ -671,71 +672,6 @@ internal static class ComponentExtractor
         ExtractAmmoData(turret.Item, descriptor);
     }
 
-    private static void ExtractRangedWeapon(RangedWeapon weapon, ItemDescriptor descriptor, InfoSection section)
-    {
-        InfoSection effects = descriptor.GetOrAddSection(
-            Localization.Section("effects"), SectionPriority.Effects, SectionGate.Always);
-
-        // 后坐力、散射、射程是选枪时最先看的三项，放在最上层单独成行，用强调色。
-        effects.AddIfNotEmpty(Localization.Field("recoil"), DescribeRecoil(weapon), LineKind.Positive);
-        effects.AddIfNotEmpty(Localization.Field("spread"), DescribeSpreadRange(weapon), LineKind.Positive);
-        effects.AddIfNotEmpty(Localization.Field("firerange"), DescribeRange(weapon), LineKind.Positive);
-
-        var summary = new List<string>();
-        if (weapon.Reload > 0f) { summary.Add(Localization.Field("interval") + " " + ValueFormatter.Seconds(weapon.Reload)); }
-        if (weapon.ProjectileCount > 1) { summary.Add(Localization.Field("projectiles") + " " + ValueFormatter.Number(weapon.ProjectileCount)); }
-        if (!NearlyOne(weapon.WeaponDamageModifier)) { summary.Add(Localization.Field("damagemodifier") + " " + ValueFormatter.Ratio(weapon.WeaponDamageModifier)); }
-        if (weapon.Penetration > 0f) { summary.Add(Localization.Field("penetration") + " " + ValueFormatter.Percent(weapon.Penetration)); }
-
-        if (summary.Count > 0)
-        {
-            effects.Add(Localization.Field("weapon"), string.Join(" | ", summary));
-        }
-
-        if (weapon.ReloadNoSkill > 0f && !NearlyEqual(weapon.ReloadNoSkill, weapon.Reload))
-        {
-            section.Add(Localization.Field("intervalnoskill"), ValueFormatter.Seconds(weapon.ReloadNoSkill));
-        }
-        if (weapon.ReloadSkillRequirement > 0f) { section.Add(Localization.Field("reloadskill"), ValueFormatter.Number(weapon.ReloadSkillRequirement)); }
-        if (weapon.MaxChargeTime > 0f) { section.Add(Localization.Field("chargetime"), ValueFormatter.Seconds(weapon.MaxChargeTime)); }
-        if (!NearlyOne(weapon.DualWieldReloadTimePenaltyMultiplier)) { section.Add(Localization.Field("dualwieldreload"), ValueFormatter.Ratio(weapon.DualWieldReloadTimePenaltyMultiplier)); }
-        if (weapon.DualWieldAccuracyPenalty > 0f) { section.Add(Localization.Field("dualwieldspread"), ValueFormatter.Degrees(weapon.DualWieldAccuracyPenalty)); }
-
-        ExtractAmmoData(weapon.Item, descriptor);
-        ExtractPower(weapon.Item, section);
-    }
-
-    /// <summary>
-    /// 后坐力：发射冲量是武器与弹丸之和，弹丸那份要顺着容器找出来。
-    /// 没有可解析的弹丸时武器自身的值仍然有意义，直接给。
-    /// </summary>
-    /// <summary>
-    /// 优先解析武器当前已装填的弹药/弹匣，空枪时回退到原型默认弹药。
-    /// </summary>
-    private static ProjectileResolver.Resolved? ResolveLoadedProjectile(Item? weapon)
-    {
-        if (weapon == null) { return null; }
-
-        foreach (Item contained in weapon.ContainedItems)
-        {
-            if (contained == null || contained.Removed) { continue; }
-            ProjectileResolver.Resolved? resolved = ProjectileResolver.For(contained.Prefab);
-            if (resolved != null) { return resolved; }
-
-            if (contained.OwnInventory != null)
-            {
-                foreach (Item nested in contained.ContainedItems)
-                {
-                    if (nested == null || nested.Removed) { continue; }
-                    resolved = ProjectileResolver.For(nested.Prefab);
-                    if (resolved != null) { return resolved; }
-                }
-            }
-        }
-
-        return ProjectileResolver.For(weapon.Prefab);
-    }
-
     private static string FormatWeaponSpread(float spread, float unskilledSpread, ProjectileResolver.Resolved? ammo)
     {
         float high = MathF.Max(spread, unskilledSpread);
@@ -752,29 +688,6 @@ internal static class ComponentExtractor
             result += ValueFormatter.Note(ammoName + ": " + ValueFormatter.Degrees(ammo.Spread));
         }
         return result;
-    }
-
-    private static string DescribeRecoil(RangedWeapon weapon)
-    {
-        float impulse = weapon.LaunchImpulse;
-        ProjectileResolver.Resolved? resolved = ResolveLoadedProjectile(weapon.Item);
-        if (resolved != null) { impulse += resolved.LaunchImpulse; }
-
-        return impulse > 0f ? ValueFormatter.Number(impulse) : string.Empty;
-    }
-
-    private static string DescribeSpreadRange(RangedWeapon weapon)
-        => FormatWeaponSpread(weapon.Spread, weapon.UnskilledSpread, ResolveLoadedProjectile(weapon.Item));
-
-    private static string DescribeRange(RangedWeapon weapon)
-    {
-        ProjectileResolver.Resolved? resolved = ResolveLoadedProjectile(weapon.Item);
-        if (resolved == null) { return string.Empty; }
-
-        // hitscan 有明确最大射程；普通弹丸靠存活时间，换算成距离没有可靠依据，只给时间。
-        if (resolved.HitScanMaxRange > 0f) { return ValueFormatter.Meters(resolved.HitScanMaxRange); }
-        if (resolved.DeactivationTime > 0f) { return ValueFormatter.Seconds(resolved.DeactivationTime); }
-        return string.Empty;
     }
 
     private static void ExtractProjectile(Projectile projectile, ItemDescriptor descriptor, InfoSection section)
@@ -861,7 +774,7 @@ internal static class ComponentExtractor
         effects.Add(Localization.Field("projectile"), string.Join(" | ", summary), LineKind.Negative);
     }
 
-    /// <summary>武器段：已装填就显示那发弹药的完整数据，空枪则退回可用弹药名称列表。</summary>
+    /// <summary>炮塔的装填数据，缺少实例时列出可用弹药名称。</summary>
     private static void ExtractAmmoData(Item? weapon, ItemDescriptor descriptor)
     {
         if (weapon?.Prefab == null) { return; }
@@ -869,7 +782,7 @@ internal static class ComponentExtractor
         InfoSection ammo = descriptor.GetOrAddSection(
             Localization.Section("ammo"), SectionPriority.Basic, SectionGate.Always);
 
-        // 手上的枪通常已经装了弹匣，弹匣里面才是真正的弹丸，所以要往下一层看。
+        // 弹丸可能位于容器内。
         foreach (Item contained in weapon.ContainedItems)
         {
             ProjectileResolver.Resolved? resolved = ProjectileResolver.For(contained.Prefab);
@@ -891,7 +804,7 @@ internal static class ComponentExtractor
         ExtractAcceptedAmmo(weapon.Prefab, descriptor);
     }
 
-    private static List<string> SummarizeDamage(ProjectileResolver.Resolved? resolved)
+    internal static List<string> SummarizeDamage(ProjectileResolver.Resolved? resolved)
     {
         var summary = new List<string>();
         if (resolved == null) { return summary; }

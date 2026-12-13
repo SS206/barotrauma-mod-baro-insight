@@ -29,6 +29,12 @@ internal static class ValueFormatter
     public static string Signed(float value)
         => value > 0f ? "+" + Number(value) : Number(value);
 
+    // 部分基因每 0.1 秒只治疗 0.0025 点，常规精度会把它显示成零。
+    public static string SignedAmount(float value)
+        => value != 0 && MathF.Abs(value) < 0.01f
+            ? value.ToString("+0.######;-0.######;0", CultureInfo.InvariantCulture)
+            : Signed(value);
+
     public static string Percent(float ratio) => Number(ratio * 100f) + "%";
 
     public static string Seconds(float seconds) => Number(seconds) + "s";

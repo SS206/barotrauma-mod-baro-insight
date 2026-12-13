@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 using Barotrauma;
 
@@ -18,12 +17,15 @@ internal static class TooltipRenderer
     {
         /// <summary>用于与原版提示逐行比对的规范化文本。</summary>
         public string Key { get; }
+        public string DisplayKey { get; }
 
         public string RichText { get; }
 
         public RenderedLine(string key, string richText)
         {
             Key = key;
+            // 同时匹配带本地化分隔符的实际显示文本和原版用空格分隔的形式。
+            DisplayKey = Normalize(Localization.StripRichText(richText));
             RichText = richText;
         }
     }
@@ -39,7 +41,7 @@ internal static class TooltipRenderer
     private static readonly Dictionary<(ItemDescriptor, bool, bool), List<RenderedSection>> sectionCache
         = new Dictionary<(ItemDescriptor, bool, bool), List<RenderedSection>>();
 
-    // 描述模型本身已经按「原型 + 状况百分比」缓存，这里的上限只是兜底。
+    // 同一描述按情境键和模组信息开关分别缓存，限制渲染结果的总条目数。
     private const int MaxCachedDescriptors = 256;
 
     public static void ClearCache() => sectionCache.Clear();
@@ -63,7 +65,7 @@ internal static class TooltipRenderer
             foreach (RenderedLine line in section.Lines)
             {
                 // 先去重再判上限，否则被去重丢掉的行也会计入“另有 N 项”。
-                if (seen != null && seen.Contains(line.Key)) { continue; }
+                if (seen != null && (seen.Contains(line.Key) || seen.Contains(line.DisplayKey))) { continue; }
                 if (written >= maxLines) { dropped++; continue; }
                 sectionLines.Add(line.RichText);
                 written++;
@@ -84,7 +86,7 @@ internal static class TooltipRenderer
         {
             builder.Append('\n')
                    .Append("  ‖color:").Append(ItemInsightStyle.NeutralColor).Append("‖")
-                   .Append(Localization.Format("morelines", "(+[count] more, see iteminfo.dump)", ("count", ValueFormatter.Number(dropped))))
+                   .Append(Localization.Format("morelines", "(+[count] more)", ("count", ValueFormatter.Number(dropped))))
                    .Append("‖end‖");
         }
 
@@ -103,7 +105,7 @@ internal static class TooltipRenderer
             var rendered = new RenderedSection(section.Title);
             foreach (InfoLine line in section.Lines)
             {
-                rendered.Lines.Add(new RenderedLine(Normalize(line.Label + " " + line.Value), line.ToRichText()));
+                rendered.Lines.Add(new RenderedLine(Normalize(Localization.StripRichText(line.Label + " " + line.Value)), line.ToRichText()));
             }
             if (rendered.Lines.Count > 0) { sections.Add(rendered); }
         }
@@ -120,26 +122,12 @@ internal static class TooltipRenderer
         var keys = new HashSet<string>();
         if (existing == null) { return keys; }
 
-        foreach (string rawLine in Strip(existing.Value).Split('\n'))
+        foreach (string rawLine in Localization.StripRichText(existing.Value).Split('\n'))
         {
             string normalized = Normalize(rawLine);
             if (normalized.Length > 0) { keys.Add(normalized); }
         }
         return keys;
-    }
-
-    private static string Strip(string text)
-    {
-        if (string.IsNullOrEmpty(text)) { return string.Empty; }
-
-        var builder = new StringBuilder(text.Length);
-        bool inTag = false;
-        foreach (char c in text)
-        {
-            if (c == '‖') { inTag = !inTag; continue; }
-            if (!inTag) { builder.Append(c); }
-        }
-        return builder.ToString();
     }
 
     private static string Normalize(string line)

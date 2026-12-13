@@ -6,7 +6,7 @@ using Barotrauma.Items.Components;
 namespace ItemInsight.Data;
 
 /// <summary>
-/// 模组信息段落：把组件序列化属性和状态效果原文照实列出来，供作者排查 XML，普通玩家不需要。
+/// 模组信息段落：列出组件序列化属性和按触发方式整理的状态效果摘要，供作者排查 XML，普通玩家不需要。
 /// </summary>
 internal static class ModdingExtractor
 {

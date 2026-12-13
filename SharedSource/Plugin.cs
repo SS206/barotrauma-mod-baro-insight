@@ -19,6 +19,7 @@ public sealed class Plugin : IBarotraumaPlugin
 
         hooks?.RegisterHook<PluginItemSlotGetTooltipDelegate>(TooltipHook.Handle);
         hooks?.RegisterHook<PluginOnPostUpdateDelegate>(TooltipRefresh.Poll);
+        hooks?.RegisterHook<PluginOnPostUpdateDelegate>(HealthTooltips.Poll);
         hooks?.RegisterHook<PluginOnPostUpdateDelegate>(OnPostUpdate);
         hooks?.RegisterHook<PluginOnPostUpdateDelegate>(FabricatorTooltips.Poll);
         console?.NewMessage("[ItemInsight] Loaded (v1.0.0)", Microsoft.Xna.Framework.Color.Lime);
@@ -27,8 +28,19 @@ public sealed class Plugin : IBarotraumaPlugin
     // 商店列表不走槽位提示，只能在主循环里按悬停按需补全。
     private static void OnPostUpdate(float deltaTime) => StoreTooltips.Poll();
 
-    public void OnContentLoaded()
+    public void OnContentLoaded() => InvalidateContent();
+
+    internal static void InvalidateContent()
     {
+        ClearCaches();
+        StoreTooltips.InvalidateContent();
+        FabricatorTooltips.Invalidate();
+    }
+
+    private static void ClearCaches()
+    {
+        HealthTooltips.Reset();
+        Data.AfflictionEffectExtractor.Clear();
         // 反向索引是按原型缓存的，换模组后原型会重建，缓存必须一起清掉。
         Data.DeconstructSourceCache.Clear();
         Data.ProjectileResolver.Clear();
@@ -39,27 +51,18 @@ public sealed class Plugin : IBarotraumaPlugin
         Data.TooltipRenderer.ClearCache();
         // 启用状态是按内容包判定的，换模组后必须重算。
         Data.NeurotraumaProfile.Clear();
-        // 递增版本号，让商店与制作台复用的行在下次悬停时按最新原版基准重建。
-        StoreTooltips.InvalidateContent();
-        FabricatorTooltips.Invalidate();
     }
 
     public void Dispose()
     {
         hooks?.DeregisterHook<PluginItemSlotGetTooltipDelegate>(TooltipHook.Handle);
         hooks?.DeregisterHook<PluginOnPostUpdateDelegate>(TooltipRefresh.Poll);
+        hooks?.DeregisterHook<PluginOnPostUpdateDelegate>(HealthTooltips.Poll);
         hooks?.DeregisterHook<PluginOnPostUpdateDelegate>(OnPostUpdate);
         hooks?.DeregisterHook<PluginOnPostUpdateDelegate>(FabricatorTooltips.Poll);
         Commands.Deregister(console);
         Settings.Clear();
-        Data.DeconstructSourceCache.Clear();
-        Data.ProjectileResolver.Clear();
-        Data.AmmoBox.Clear();
-        Data.TreatmentLookup.Clear();
-        Data.Localization.Clear();
-        Data.DescriptorCache.Clear();
-        Data.TooltipRenderer.ClearCache();
-        Data.NeurotraumaProfile.Clear();
+        ClearCaches();
 
         // 卸载时释放所有弱引用表与会话状态，不触碰已失效 GUI。
         StoreTooltips.Reset();

@@ -7,11 +7,12 @@ internal static class DescriptorBuilder
 {
     // 不做缓存：组件属性、需求项和状态效果覆盖都能被潜艇/装配文件里的实例 XML 改写
     // （ItemComponent.Load 在 usePrefabValues=false 时会逐个覆盖属性），按原型建键会串用不同实例的数据。
-    public static ItemDescriptor? Build(Item? item, bool modding)
+    public static ItemDescriptor? Build(Item? item, bool modding, RuntimeItemSnapshot? snapshot = null)
     {
         if (item?.Prefab == null) { return null; }
 
         var descriptor = new ItemDescriptor();
+        (snapshot ?? RuntimeItemReader.Capture(item))?.Append(item.Prefab, descriptor);
         // 脚本效果排在最前：这类物品的 XML 效果本来就是空的，先写能让它出现在「效果」段首行。
         NeurotraumaExtractor.Extract(item.Prefab, descriptor);
         ItemLevelExtractor.Extract(item, descriptor, modding);

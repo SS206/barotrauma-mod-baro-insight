@@ -7,9 +7,9 @@ using ItemInsight.Data;
 namespace ItemInsight;
 
 /// <summary>
-/// 制作台（原版制作台、医疗制作台及所有 XML/C# 模组制作台）配方列表的按需悬停提示增强。
+/// 为使用 GUIFrame 和 FabricationRecipe 的制作台配方行按需补充提示。
 /// 利用 GameMain.Update 中 GUI.Update -> PluginOnPostUpdateDelegate -> GUI.Draw 的同帧顺序，
-/// 仅在鼠标悬停于配方条目（或其内部子控件）时以 O(1) 代价更新当前控件的 ToolTip。
+/// 仅在鼠标悬停于配方条目（或其内部子控件）时更新当前控件的 ToolTip。
 /// </summary>
 internal static class FabricatorTooltips
 {

@@ -28,7 +28,7 @@ internal static class DeconstructSourceCache
 
         foreach (ItemPrefab prefab in ItemPrefab.Prefabs)
         {
-            if (prefab?.DeconstructItems == null || prefab.DeconstructItems.IsDefaultOrEmpty) { continue; }
+            if (prefab == null || !prefab.AllowDeconstruct || prefab.DeconstructItems.IsDefaultOrEmpty) { continue; }
 
             string name = Localization.StripRichText(prefab.Name?.Value).Trim();
             if (string.IsNullOrWhiteSpace(name)) { name = prefab.Identifier.Value; }

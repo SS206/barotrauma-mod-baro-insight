@@ -15,8 +15,6 @@ internal static class TooltipRefresh
     private static int lastLanguageVersion;
 
     private static float hoverElapsed;
-    private static ushort lastHoveredItemId;
-    private static int lastHoveredFingerprint;
 
     public static void Poll(float deltaTime)
     {
@@ -40,12 +38,8 @@ internal static class TooltipRefresh
             {
                 lastLanguage = currentLanguage;
                 lastLanguageVersion = languageVersion;
-                // 运行期切换语言不会触发 OnContentLoaded，统一在此清理本地化缓存并通知商店/制作台失效。
-                Localization.Clear();
-                DescriptorCache.Clear();
-                TooltipRenderer.ClearCache();
-                StoreTooltips.InvalidateContent();
-                FabricatorTooltips.Invalidate();
+                // 拆解来源索引也缓存了译名，与内容重载共用失效路径。
+                Plugin.InvalidateContent();
             }
 
             if (languageChanged || current != lastSeen)
@@ -62,30 +56,9 @@ internal static class TooltipRefresh
             if (hoverElapsed < HoverPollInterval) { return; }
             hoverElapsed = 0f;
 
-            if (Inventory.SelectedSlot is not { } slot)
+            if (Inventory.SelectedSlot is { Item: { Removed: false } hovered } slot &&
+                !slot.ForceTooltipRefresh && DescriptorCache.NeedsRefresh(hovered, current.Modding))
             {
-                lastHoveredItemId = 0;
-                return;
-            }
-
-            Item? hovered = slot.ParentInventory?.GetItemAt(slot.SlotIndex);
-            if (hovered == null || hovered.Removed)
-            {
-                lastHoveredItemId = 0;
-                return;
-            }
-
-            int fingerprint = DescriptorCache.ComputeFingerprint(hovered);
-            if (hovered.ID != lastHoveredItemId)
-            {
-                lastHoveredItemId = hovered.ID;
-                lastHoveredFingerprint = fingerprint;
-                return;
-            }
-
-            if (fingerprint != lastHoveredFingerprint)
-            {
-                lastHoveredFingerprint = fingerprint;
                 slot.ForceTooltipRefresh = true;
             }
         }
@@ -115,7 +88,5 @@ internal static class TooltipRefresh
         lastLanguage = default;
         lastLanguageVersion = 0;
         hoverElapsed = 0f;
-        lastHoveredItemId = 0;
-        lastHoveredFingerprint = 0;
     }
 }

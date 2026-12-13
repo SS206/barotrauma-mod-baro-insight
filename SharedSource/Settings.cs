@@ -6,6 +6,8 @@ namespace ItemInsight;
 internal static class Settings
 {
     private static BooleanSetting? enabled;
+    private static BooleanSetting? health;
+    public static bool Health => Enabled && (health?.Value ?? true);
     private static BooleanSetting? modding;
     private static BooleanSetting? deduplicate;
 
@@ -20,6 +22,7 @@ internal static class Settings
     public static void Clear()
     {
         enabled = null;
+        health = null;
         modding = null;
         deduplicate = null;
     }
@@ -29,10 +32,12 @@ internal static class Settings
         if (service == null) { return; }
 
         enabled = Create("iteminfo.enabled", true, "setting.enabled");
+        health = Create("iteminfo.health", true, "setting.health");
         modding = Create("iteminfo.modding", false, "setting.modding");
         deduplicate = Create("iteminfo.deduplicate", true, "setting.deduplicate");
 
         service.RegisterSetting(enabled);
+        service.RegisterSetting(health);
         service.RegisterSetting(modding);
         service.RegisterSetting(deduplicate);
     }

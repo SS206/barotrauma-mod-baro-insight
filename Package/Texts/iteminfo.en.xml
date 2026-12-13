@@ -2,12 +2,189 @@
 <infotexts language="English" nowhitespace="false" translatedname="English">
 
   <iteminfo.setting.enabled>Show item details</iteminfo.setting.enabled>
-  <iteminfo.setting.enabled.tooltip>Append hidden properties and status effects to item tooltips.</iteminfo.setting.enabled.tooltip>
+  <iteminfo.setting.enabled.tooltip>Enable extra item and health details.</iteminfo.setting.enabled.tooltip>
+  <iteminfo.setting.health>Health details</iteminfo.setting.health>
+  <iteminfo.setting.health.tooltip>Hover to see current effects. Hold the contextual command key to see all stages.</iteminfo.setting.health.tooltip>
+  <iteminfo.health.electricalskillbonus>Electrical Skill Bonus</iteminfo.health.electricalskillbonus>
+  <iteminfo.health.helmskillbonus>Helm Skill Bonus</iteminfo.health.helmskillbonus>
+  <iteminfo.health.mechanicalskillbonus>Mechanical Skill Bonus</iteminfo.health.mechanicalskillbonus>
+  <iteminfo.health.medicalskillbonus>Medical Skill Bonus</iteminfo.health.medicalskillbonus>
+  <iteminfo.health.weaponsskillbonus>Weapons Skill Bonus</iteminfo.health.weaponsskillbonus>
+  <iteminfo.health.helmskilloverride>Helm Skill Override</iteminfo.health.helmskilloverride>
+  <iteminfo.health.medicalskilloverride>Medical Skill Override</iteminfo.health.medicalskilloverride>
+  <iteminfo.health.weaponsskilloverride>Weapons Skill Override</iteminfo.health.weaponsskilloverride>
+  <iteminfo.health.electricalskilloverride>Electrical Skill Override</iteminfo.health.electricalskilloverride>
+  <iteminfo.health.mechanicalskilloverride>Mechanical Skill Override</iteminfo.health.mechanicalskilloverride>
+  <iteminfo.health.maximumhealthmultiplier>Maximum Health Multiplier</iteminfo.health.maximumhealthmultiplier>
+  <iteminfo.health.movementspeed>Movement Speed</iteminfo.health.movementspeed>
+  <iteminfo.health.walkingspeed>Walking Speed</iteminfo.health.walkingspeed>
+  <iteminfo.health.swimmingspeed>Swimming Speed</iteminfo.health.swimmingspeed>
+  <iteminfo.health.propulsionspeed>Propulsion Speed</iteminfo.health.propulsionspeed>
+  <iteminfo.health.buffdurationmultiplier>Buff Duration Multiplier</iteminfo.health.buffdurationmultiplier>
+  <iteminfo.health.debuffdurationmultiplier>Debuff Duration Multiplier</iteminfo.health.debuffdurationmultiplier>
+  <iteminfo.health.medicalitemeffectivenessmultiplier>Medical Item Effectiveness Multiplier</iteminfo.health.medicalitemeffectivenessmultiplier>
+  <iteminfo.health.flowresistance>Flow Resistance</iteminfo.health.flowresistance>
+  <iteminfo.health.attackmultiplier>Attack Multiplier</iteminfo.health.attackmultiplier>
+  <iteminfo.health.teamattackmultiplier>Team Attack Multiplier</iteminfo.health.teamattackmultiplier>
+  <iteminfo.health.rangedattackspeed>Ranged Attack Speed</iteminfo.health.rangedattackspeed>
+  <iteminfo.health.rangedattackmultiplier>Ranged Attack Multiplier</iteminfo.health.rangedattackmultiplier>
+  <iteminfo.health.turretattackspeed>Turret Attack Speed</iteminfo.health.turretattackspeed>
+  <iteminfo.health.turretpowercostreduction>Turret Power Cost Reduction</iteminfo.health.turretpowercostreduction>
+  <iteminfo.health.turretchargespeed>Turret Charge Speed</iteminfo.health.turretchargespeed>
+  <iteminfo.health.meleeattackspeed>Melee Attack Speed</iteminfo.health.meleeattackspeed>
+  <iteminfo.health.meleeattackmultiplier>Melee Attack Multiplier</iteminfo.health.meleeattackmultiplier>
+  <iteminfo.health.rangedspreadreduction>Ranged Spread Reduction</iteminfo.health.rangedspreadreduction>
+  <iteminfo.health.repairspeed>Repair Speed</iteminfo.health.repairspeed>
+  <iteminfo.health.mechanicalrepairspeed>Mechanical Repair Speed</iteminfo.health.mechanicalrepairspeed>
+  <iteminfo.health.electricalrepairspeed>Electrical Repair Speed</iteminfo.health.electricalrepairspeed>
+  <iteminfo.health.deconstructorspeedmultiplier>Deconstructor Speed Multiplier</iteminfo.health.deconstructorspeedmultiplier>
+  <iteminfo.health.repairtoolstructurerepairmultiplier>Repair Tool Structure Repair Multiplier</iteminfo.health.repairtoolstructurerepairmultiplier>
+  <iteminfo.health.repairtoolstructuredamagemultiplier>Repair Tool Structure Damage Multiplier</iteminfo.health.repairtoolstructuredamagemultiplier>
+  <iteminfo.health.repairtooldeattachtimemultiplier>Repair Tool Detach Time Multiplier</iteminfo.health.repairtooldeattachtimemultiplier>
+  <iteminfo.health.maxrepairconditionmultipliermechanical>Max Repair Condition Multiplier Mechanical</iteminfo.health.maxrepairconditionmultipliermechanical>
+  <iteminfo.health.maxrepairconditionmultiplierelectrical>Max Repair Condition Multiplier Electrical</iteminfo.health.maxrepairconditionmultiplierelectrical>
+  <iteminfo.health.increasefabricationquality>Increase Fabrication Quality</iteminfo.health.increasefabricationquality>
+  <iteminfo.health.geneticmaterialrefinebonus>Genetic Material Refine Bonus</iteminfo.health.geneticmaterialrefinebonus>
+  <iteminfo.health.geneticmaterialtaintedprobabilityreductiononcombine>Genetic Material Tainted Probability Reduction On Combine</iteminfo.health.geneticmaterialtaintedprobabilityreductiononcombine>
+  <iteminfo.health.skillgainspeed>Skill Gain Speed</iteminfo.health.skillgainspeed>
+  <iteminfo.health.extralevelgain>Extra Level Gain</iteminfo.health.extralevelgain>
+  <iteminfo.health.helmskillgainspeed>Helm Skill Gain Speed</iteminfo.health.helmskillgainspeed>
+  <iteminfo.health.weaponsskillgainspeed>Weapons Skill Gain Speed</iteminfo.health.weaponsskillgainspeed>
+  <iteminfo.health.medicalskillgainspeed>Medical Skill Gain Speed</iteminfo.health.medicalskillgainspeed>
+  <iteminfo.health.electricalskillgainspeed>Electrical Skill Gain Speed</iteminfo.health.electricalskillgainspeed>
+  <iteminfo.health.mechanicalskillgainspeed>Mechanical Skill Gain Speed</iteminfo.health.mechanicalskillgainspeed>
+  <iteminfo.health.medicalitemapplyingmultiplier>Medical Item Applying Multiplier</iteminfo.health.medicalitemapplyingmultiplier>
+  <iteminfo.health.buffitemapplyingmultiplier>Buff Item Applying Multiplier</iteminfo.health.buffitemapplyingmultiplier>
+  <iteminfo.health.poisonmultiplier>Poison Multiplier</iteminfo.health.poisonmultiplier>
+  <iteminfo.health.tinkeringduration>Tinkering Duration</iteminfo.health.tinkeringduration>
+  <iteminfo.health.tinkeringstrength>Tinkering Strength</iteminfo.health.tinkeringstrength>
+  <iteminfo.health.tinkeringdamage>Tinkering Damage</iteminfo.health.tinkeringdamage>
+  <iteminfo.health.reputationgainmultiplier>Reputation Gain Multiplier</iteminfo.health.reputationgainmultiplier>
+  <iteminfo.health.reputationlossmultiplier>Reputation Loss Multiplier</iteminfo.health.reputationlossmultiplier>
+  <iteminfo.health.missionmoneygainmultiplier>Mission Money Gain Multiplier</iteminfo.health.missionmoneygainmultiplier>
+  <iteminfo.health.experiencegainmultiplier>Experience Gain Multiplier</iteminfo.health.experiencegainmultiplier>
+  <iteminfo.health.missionexperiencegainmultiplier>Mission Experience Gain Multiplier</iteminfo.health.missionexperiencegainmultiplier>
+  <iteminfo.health.extramissioncount>Extra Mission Count</iteminfo.health.extramissioncount>
+  <iteminfo.health.extraspecialsalescount>Extra Special Sales Count</iteminfo.health.extraspecialsalescount>
+  <iteminfo.health.storesellmultiplier>Store Sell Multiplier</iteminfo.health.storesellmultiplier>
+  <iteminfo.health.storebuymultiplieraffiliated>Store Buy Multiplier Affiliated</iteminfo.health.storebuymultiplieraffiliated>
+  <iteminfo.health.storebuymultiplier>Store Buy Multiplier</iteminfo.health.storebuymultiplier>
+  <iteminfo.health.shipyardbuymultiplieraffiliated>Shipyard Buy Multiplier Affiliated</iteminfo.health.shipyardbuymultiplieraffiliated>
+  <iteminfo.health.shipyardbuymultiplier>Shipyard Buy Multiplier</iteminfo.health.shipyardbuymultiplier>
+  <iteminfo.health.maxattachablecount>Max Attachable Count</iteminfo.health.maxattachablecount>
+  <iteminfo.health.explosionradiusmultiplier>Explosion Radius Multiplier</iteminfo.health.explosionradiusmultiplier>
+  <iteminfo.health.explosiondamagemultiplier>Explosion Damage Multiplier</iteminfo.health.explosiondamagemultiplier>
+  <iteminfo.health.fabricationspeed>Fabrication Speed</iteminfo.health.fabricationspeed>
+  <iteminfo.health.ballastfloradamagemultiplier>Ballast Flora Damage Multiplier</iteminfo.health.ballastfloradamagemultiplier>
+  <iteminfo.health.holdbreathmultiplier>Hold Breath Multiplier</iteminfo.health.holdbreathmultiplier>
+  <iteminfo.health.apprenticeship>Apprenticeship</iteminfo.health.apprenticeship>
+  <iteminfo.health.cprboost>CPRBoost</iteminfo.health.cprboost>
+  <iteminfo.health.lockedtalents>Locked Talents</iteminfo.health.lockedtalents>
+  <iteminfo.health.hirecostmultiplier>Hire Cost Multiplier</iteminfo.health.hirecostmultiplier>
+  <iteminfo.health.inventoryextrastacksize>Inventory Extra Stack Size</iteminfo.health.inventoryextrastacksize>
+  <iteminfo.health.soundrangemultiplier>Sound Range Multiplier</iteminfo.health.soundrangemultiplier>
+  <iteminfo.health.sightrangemultiplier>Sight Range Multiplier</iteminfo.health.sightrangemultiplier>
+  <iteminfo.health.dualwieldingpenaltyreduction>Dual Wielding Penalty Reduction</iteminfo.health.dualwieldingpenaltyreduction>
+  <iteminfo.health.naturalmeleeattackmultiplier>Natural Melee Attack Multiplier</iteminfo.health.naturalmeleeattackmultiplier>
+  <iteminfo.health.naturalrangedattackmultiplier>Natural Ranged Attack Multiplier</iteminfo.health.naturalrangedattackmultiplier>
+  <iteminfo.health.aimwobble>Aim Wobble</iteminfo.health.aimwobble>
+  <iteminfo.health.mustwalk>Must Walk</iteminfo.health.mustwalk>
+  <iteminfo.health.immunetopressure>Immune To Pressure</iteminfo.health.immunetopressure>
+  <iteminfo.health.ignoredbyenemyai>Ignored By Enemy AI</iteminfo.health.ignoredbyenemyai>
+  <iteminfo.health.movenormallywhiledragging>Move Normally While Dragging</iteminfo.health.movenormallywhiledragging>
+  <iteminfo.health.cantinker>Can Tinker</iteminfo.health.cantinker>
+  <iteminfo.health.cantinkerfabricatorsanddeconstructors>Can Tinker Fabricators And Deconstructors</iteminfo.health.cantinkerfabricatorsanddeconstructors>
+  <iteminfo.health.tinkeringpowersdevices>Tinkering Powers Devices</iteminfo.health.tinkeringpowersdevices>
+  <iteminfo.health.gainskillpastmaximum>Gain Skill Past Maximum</iteminfo.health.gainskillpastmaximum>
+  <iteminfo.health.retainexperiencefornewcharacter>Retain Experience For New Character</iteminfo.health.retainexperiencefornewcharacter>
+  <iteminfo.health.allowsecondorderedtarget>Allow Second Ordered Target</iteminfo.health.allowsecondorderedtarget>
+  <iteminfo.health.alwaysstayconscious>Always Stay Conscious</iteminfo.health.alwaysstayconscious>
+  <iteminfo.health.cannotdietoafflictions>Can Not Die To Afflictions</iteminfo.health.cannotdietoafflictions>
+  <iteminfo.health.current>Current</iteminfo.health.current>
+  <iteminfo.health.delay>Delay</iteminfo.health.delay>
+  <iteminfo.health.requires>Requires</iteminfo.health.requires>
+  <iteminfo.health.and>and</iteminfo.health.and>
+  <iteminfo.health.or>or</iteminfo.health.or>
+  <iteminfo.health.speedmultiplier>Speed multiplier</iteminfo.health.speedmultiplier>
+  <iteminfo.health.healthmultiplier>Health multiplier</iteminfo.health.healthmultiplier>
+  <iteminfo.health.ishuman>Human</iteminfo.health.ishuman>
+  <iteminfo.health.inwater>In water</iteminfo.health.inwater>
+  <iteminfo.health.healthpercentage>Health percentage</iteminfo.health.healthpercentage>
+  <iteminfo.health.worldhostility>World hostility</iteminfo.health.worldhostility>
+  <iteminfo.health.hideface>Face hidden</iteminfo.health.hideface>
+  <iteminfo.health.hasspecifiertag>Specifier tag</iteminfo.health.hasspecifiertag>
+  <iteminfo.health.effects>Current effects</iteminfo.health.effects>
+  <iteminfo.health.stages>Effects by strength</iteminfo.health.stages>
+  <iteminfo.health.periodic>Periodic effects</iteminfo.health.periodic>
+  <iteminfo.health.nodata>No available values</iteminfo.health.nodata>
+  <iteminfo.health.threshold>Activation threshold</iteminfo.health.threshold>
+  <iteminfo.health.change>Base strength change</iteminfo.health.change>
+  <iteminfo.health.resistance>Resistance</iteminfo.health.resistance>
+  <iteminfo.health.speed>Movement speed modifier</iteminfo.health.speed>
+  <iteminfo.health.skills>All skills</iteminfo.health.skills>
+  <iteminfo.health.vitality>Vitality</iteminfo.health.vitality>
+  <iteminfo.health.basevitality>Base vitality</iteminfo.health.basevitality>
+  <iteminfo.health.blur>Blur</iteminfo.health.blur>
+  <iteminfo.health.distort>Distortion</iteminfo.health.distort>
+  <iteminfo.health.radial>Radial distortion</iteminfo.health.radial>
+  <iteminfo.health.grain>Grain</iteminfo.health.grain>
+  <iteminfo.health.chromatic>Chromatic aberration</iteminfo.health.chromatic>
+  <iteminfo.health.convulse>Convulsion intensity</iteminfo.health.convulse>
+  <iteminfo.health.every>Every</iteminfo.health.every>
+  <iteminfo.health.interval>Interval</iteminfo.health.interval>
+  <iteminfo.health.duration>Duration</iteminfo.health.duration>
+  <iteminfo.health.inside>Inside</iteminfo.health.inside>
+  <iteminfo.health.outside>Outside</iteminfo.health.outside>
+  <iteminfo.health.scaled>Scales with max vitality</iteminfo.health.scaled>
+  <iteminfo.health.onactive>While active</iteminfo.health.onactive>
+  <iteminfo.health.ondamaged>On damage</iteminfo.health.ondamaged>
+  <iteminfo.health.ondeath>On death</iteminfo.health.ondeath>
+  <iteminfo.health.pressureprotection>Pressure protection</iteminfo.health.pressureprotection>
+  <iteminfo.health.usehulloxygen>Uses hull oxygen</iteminfo.health.usehulloxygen>
+  <iteminfo.health.oxygen>Oxygen</iteminfo.health.oxygen>
+  <iteminfo.health.oxygenavailable>Available oxygen</iteminfo.health.oxygenavailable>
+  <iteminfo.health.lowpassmultiplier>Low-pass multiplier</iteminfo.health.lowpassmultiplier>
+  <iteminfo.health.obstructvision>Obstructed vision</iteminfo.health.obstructvision>
+  <iteminfo.health.indetectable>Undetectable</iteminfo.health.indetectable>
+  <iteminfo.health.head>Head</iteminfo.health.head>
+  <iteminfo.health.torso>Torso</iteminfo.health.torso>
+  <iteminfo.health.waist>Waist</iteminfo.health.waist>
+  <iteminfo.health.leftarm>Left upper arm</iteminfo.health.leftarm>
+  <iteminfo.health.rightarm>Right upper arm</iteminfo.health.rightarm>
+  <iteminfo.health.leftforearm>Left forearm</iteminfo.health.leftforearm>
+  <iteminfo.health.rightforearm>Right forearm</iteminfo.health.rightforearm>
+  <iteminfo.health.lefthand>Left hand</iteminfo.health.lefthand>
+  <iteminfo.health.righthand>Right hand</iteminfo.health.righthand>
+  <iteminfo.health.leftthigh>Left thigh</iteminfo.health.leftthigh>
+  <iteminfo.health.rightthigh>Right thigh</iteminfo.health.rightthigh>
+  <iteminfo.health.leftleg>Left leg</iteminfo.health.leftleg>
+  <iteminfo.health.rightleg>Right leg</iteminfo.health.rightleg>
+  <iteminfo.health.leftfoot>Left foot</iteminfo.health.leftfoot>
+  <iteminfo.health.rightfoot>Right foot</iteminfo.health.rightfoot>
   <iteminfo.setting.modding>Modding info</iteminfo.setting.modding>
   <iteminfo.setting.modding.tooltip>Also list raw component properties, tags and status effect triggers, for mod authors troubleshooting a config.</iteminfo.setting.modding.tooltip>
   <iteminfo.setting.deduplicate>Hide duplicate lines</iteminfo.setting.deduplicate>
   <iteminfo.setting.deduplicate.tooltip>Skip lines that the vanilla tooltip already shows.</iteminfo.setting.deduplicate.tooltip>
 
+  <iteminfo.runtime.current>Item stats (standard preview)</iteminfo.runtime.current>
+  <iteminfo.runtime.base>Base</iteminfo.runtime.base>
+  <iteminfo.runtime.sources>Modifiers</iteminfo.runtime.sources>
+  <iteminfo.runtime.extra>Additional effects</iteminfo.runtime.extra>
+  <iteminfo.runtime.conditions>Conditional effects</iteminfo.runtime.conditions>
+  <iteminfo.runtime.instance>Instance override</iteminfo.runtime.instance>
+  <iteminfo.runtime.quality>Quality</iteminfo.runtime.quality>
+  <iteminfo.runtime.stable>Stabilization</iteminfo.runtime.stable>
+  <iteminfo.runtime.thermal>Thermal range</iteminfo.runtime.thermal>
+  <iteminfo.runtime.zoom>Zoom factor</iteminfo.runtime.zoom>
+  <iteminfo.runtime.zoomcap>Zoom cap</iteminfo.runtime.zoomcap>
+  <iteminfo.runtime.crosshair>Custom crosshair</iteminfo.runtime.crosshair>
+  <iteminfo.runtime.crouch>Crouching</iteminfo.runtime.crouch>
+  <iteminfo.runtime.stand>Standing</iteminfo.runtime.stand>
+  <iteminfo.runtime.run>Can run</iteminfo.runtime.run>
+  <iteminfo.runtime.norun>Cannot run</iteminfo.runtime.norun>
+  <iteminfo.runtime.idle>No interaction</iteminfo.runtime.idle>
+  <iteminfo.runtime.condition>Condition</iteminfo.runtime.condition>
+  <iteminfo.runtime.configuration>Config preview</iteminfo.runtime.configuration>
   <iteminfo.section.effects>Effects</iteminfo.section.effects>
   <iteminfo.section.basic>Stats</iteminfo.section.basic>
   <iteminfo.section.ammo>Ammo</iteminfo.section.ammo>
@@ -120,7 +297,7 @@
 
   <iteminfo.anyfabricator>Fabricator</iteminfo.anyfabricator>
   <iteminfo.separator>: </iteminfo.separator>
-  <iteminfo.morelines>(+[count] more, see iteminfo.dump)</iteminfo.morelines>
+  <iteminfo.morelines>(+[count] more)</iteminfo.morelines>
   <iteminfo.value.yes>yes</iteminfo.value.yes>
   <iteminfo.value.no>no</iteminfo.value.no>
 

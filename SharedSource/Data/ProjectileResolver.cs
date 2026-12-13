@@ -2,13 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Barotrauma;
+using Barotrauma.Items.Components;
 
 namespace ItemInsight.Data;
 
 /// <summary>
-/// 弹药的伤害数据只写在弹丸物品里，而弹匣/弹药箱本身只声明「我能装什么」。
-/// 组件是按 Item 实例化的，原型上没有 Projectile 对象可读，因此这里沿容器的 Containable 声明逐层下钻到弹丸，
-/// 再从弹丸的 XML 里解析攻击数据。
+/// 实例预览先查询游戏选中的弹丸。静态预览沿容器与生成配置查找弹丸原型。
 /// </summary>
 internal static class ProjectileResolver
 {
@@ -16,6 +15,7 @@ internal static class ProjectileResolver
 
     private static readonly Dictionary<(ItemPrefab Prefab, bool Strict), Resolved?> cache
         = new Dictionary<(ItemPrefab, bool), Resolved?>();
+    private static readonly Dictionary<ItemPrefab, Resolved?> generated = new();
 
     /// <summary>该物品最终会打出什么东西：自身是弹丸时返回自身，是弹匣/弹药箱时返回其中装的弹丸。</summary>
     public sealed class Resolved
@@ -61,6 +61,7 @@ internal static class ProjectileResolver
     public static void Clear()
     {
         cache.Clear();
+        generated.Clear();
         tagIndex = null;
     }
 
@@ -78,6 +79,51 @@ internal static class ProjectileResolver
         Resolved? resolved = Resolve(prefab, strict, new HashSet<Identifier>(), 0);
         cache[key] = resolved;
         return resolved;
+    }
+
+    /// <summary>采用游戏当前选中的实例。只读查询，不触发容器的 OnUse。</summary>
+    public static Resolved? Loaded(RangedWeapon weapon, out bool predicted)
+    {
+        predicted = true;
+        var projectile = weapon.FindProjectile(triggerOnUseOnContainers: false);
+        if (projectile?.Item is { Removed: false } item)
+        {
+            var attack = AttackInfo.FromAttack(projectile.Attack);
+            attack.AppendNestedStatusEffects(projectile.Attack);
+            if (!attack.HasDamage) { attack.AppendFromProjectileEffects(projectile.originalElement); }
+            // 有些容器弹体只在触发时生成子物品，保留其配置中的子弹体信息。
+            if (!attack.HasDamage && For(item.Prefab) is { } spawned && spawned.Prefab != item.Prefab)
+            {
+                return spawned;
+            }
+            predicted = false;
+            return new Resolved(item.Prefab, attack, projectile.HitScanCount, projectile.Spread,
+                projectile.LaunchImpulse, projectile.Hitscan ? projectile.HitScanMaxRange : 0,
+                projectile.Hitscan ? 0 : projectile.DeactivationTime);
+        }
+
+        // 仅使用实际存在的生成式容器。空容器的 Containable 列表只能用于可用类型提示。
+        foreach (var child in weapon.Item.ContainedItems)
+        {
+            if (child == null || child.Removed || child.Condition <= 0 || child.GetComponent<Projectile>() != null) { continue; }
+            if (!generated.TryGetValue(child.Prefab, out var prediction))
+            {
+                generated[child.Prefab] = prediction = ResolveGenerated(child.Prefab);
+            }
+            if (prediction != null) { return prediction; }
+        }
+        return null;
+    }
+
+    private static Resolved? ResolveGenerated(ItemPrefab container)
+    {
+        var config = DescriptorBuilder.ResolveConfigElement(container);
+        if (config == null) { return null; }
+        foreach (var (prefab, count) in ResolveSpawnItems(config))
+        {
+            if (For(prefab) is { } result) { return result.WithPelletCount(count); }
+        }
+        return null;
     }
 
     /// <summary>武器能装哪些弹药（用于空枪时列出可用弹药名称）。</summary>

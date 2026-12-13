@@ -44,26 +44,28 @@ foreach ($file in $expectedFiles) {
 }
 
 # 纯客户端守门：filelist.xml 一旦混入 Item/Character 等普通内容类型，整包就会变成需要与服务器同步的模组。
-$filelist = [xml](Get-Content -LiteralPath (Join-Path $packageDir "filelist.xml") -Raw)
-$allowedTypes = @("PluginInfo", "Text")
-$contentTypes = $filelist.contentpackage.ChildNodes | Where-Object { $_.NodeType -eq "Element" } | ForEach-Object { $_.LocalName } | Select-Object -Unique
-foreach ($type in $contentTypes) {
-    if ($allowedTypes -notcontains $type) {
-        throw "filelist.xml must stay client-only, but contains content type '$type'. Allowed: $($allowedTypes -join ', ')."
-    }
+$filelist = [xml](Get-Content -LiteralPath (Join-Path $packageDir "filelist.xml") -Raw -Encoding UTF8)
+$requiredEntries = @(
+    "PluginInfo|%ModDir%/PluginInfo.xml",
+    "Text|%ModDir%/Texts/iteminfo.en.xml",
+    "Text|%ModDir%/Texts/iteminfo.zh.xml"
+)
+$entries = @($filelist.contentpackage.ChildNodes | Where-Object { $_.NodeType -eq "Element" } | ForEach-Object {
+    "$($_.LocalName)|$($_.GetAttribute('file'))"
+})
+if ($entries.Count -ne $requiredEntries.Count -or (Compare-Object $requiredEntries $entries -CaseSensitive)) {
+    throw "filelist.xml must reference PluginInfo.xml and both text files exactly once."
 }
-Write-Host "[ItemInsight] filelist.xml content types verified: $($contentTypes -join ', ')"
+Write-Host "[ItemInsight] filelist.xml entries verified"
 
-$pluginInfo = [xml](Get-Content -LiteralPath (Join-Path $packageDir "PluginInfo.xml") -Raw)
+$pluginInfo = [xml](Get-Content -LiteralPath (Join-Path $packageDir "PluginInfo.xml") -Raw -Encoding UTF8)
 if ($pluginInfo.PluginInfo.notsyncedinmultiplayer -ne "true") {
     throw 'PluginInfo.xml must declare notsyncedinmultiplayer="true".'
 }
-$assemblyInfos = $pluginInfo.PluginInfo.MainAssemblyInfo
-if ($assemblyInfos -isnot [array]) { $assemblyInfos = @($assemblyInfos) }
-foreach ($info in $assemblyInfos) {
-    if ($info.targets -ne "Client") {
-        throw "Every MainAssemblyInfo must target only Client, found targets='$($info.targets)'."
-    }
+$assemblyInfos = @($pluginInfo.SelectNodes("/PluginInfo/MainAssemblyInfo"))
+if ($assemblyInfos.Count -ne 1 -or $assemblyInfos[0].targets -ne "Client" -or
+    $assemblyInfos[0].assemblypath -cne "%ModDir%/bin/Client/ItemInsightClient.dll") {
+    throw "PluginInfo.xml must target Client with exactly one assembly at %ModDir%/bin/Client/ItemInsightClient.dll."
 }
 Write-Host "[ItemInsight] PluginInfo.xml verified: client-only, not synced in multiplayer"
 
@@ -106,6 +108,20 @@ $onlyEn = @($tagSets["iteminfo.en.xml"] | Where-Object { $tagSets["iteminfo.zh.x
 $onlyZh = @($tagSets["iteminfo.zh.xml"] | Where-Object { $tagSets["iteminfo.en.xml"] -notcontains $_ })
 if ($onlyEn.Count -gt 0 -or $onlyZh.Count -gt 0) {
     throw "Text tag sets differ. Only in en: $($onlyEn -join ', ') / Only in zh: $($onlyZh -join ', ')"
+}
+
+$healthKeys = @("setting.health", "setting.health.tooltip", "health.effects", "health.current",
+    "health.stages", "health.periodic", "health.resistance", "health.ondamaged", "health.immunetopressure")
+foreach ($key in $healthKeys) {
+    if ($tagSets["iteminfo.en.xml"] -notcontains "iteminfo.$key") { throw "Missing health label: $key" }
+}
+
+foreach ($reader in @("RuntimeItemReader", "TsmAttachmentProvider")) {
+    $source = Get-Content -LiteralPath (Join-Path $scriptRoot "SharedSource\Data\$reader.cs") -Encoding UTF8 -Raw
+    foreach ($label in [regex]::Matches($source, '"(runtime\.[a-z0-9]+)"')) {
+        $key = "iteminfo." + $label.Groups[1].Value
+        if ($tagSets["iteminfo.en.xml"] -notcontains $key) { throw "Missing runtime label: $key" }
+    }
 }
 
 # 游戏里 damage 是创伤「类型」而不是某个原型，没有这个覆盖就会漏出裸 identifier。

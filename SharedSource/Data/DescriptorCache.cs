@@ -6,27 +6,14 @@ using Barotrauma.Items.Components;
 
 namespace ItemInsight.Data;
 
-/// <summary>
-/// 描述模型的缓存。
-///
-/// 实装物品改用 ConditionalWeakTable 按 Item 实例缓存（物品销毁自动 GC，零常驻泄漏），
-/// 并以轻量实时指纹（耐久、品质、已装入子物品、关键运行时组件数值）作为失效依据，
-/// 使插拔配件、装填弹药或模组动态修改属性后能在悬停时即时反映，且不增加非悬停物品开销。
-/// </summary>
+/// <summary>原型缓存静态预览，实例缓存仅在显示所依赖的数据相同时复用。</summary>
 internal static class DescriptorCache
 {
-    private sealed class CachedEntry
+    private sealed record CachedEntry(bool Modding, int Fingerprint, RuntimeItemSnapshot? Snapshot, ItemDescriptor Descriptor)
     {
-        public bool Modding { get; }
-        public int Fingerprint { get; }
-        public ItemDescriptor Descriptor { get; }
-
-        public CachedEntry(bool modding, int fingerprint, ItemDescriptor descriptor)
-        {
-            Modding = modding;
-            Fingerprint = fingerprint;
-            Descriptor = descriptor;
-        }
+        public bool Matches(bool modding, int fingerprint, RuntimeItemSnapshot? snapshot)
+            => Modding == modding && Fingerprint == fingerprint &&
+                (Snapshot == null ? snapshot == null : Snapshot.Matches(snapshot));
     }
 
     private static ConditionalWeakTable<Item, CachedEntry> instanceCache
@@ -38,49 +25,24 @@ internal static class DescriptorCache
     // 正常游戏里同时悬停过的原型数量有限，这个上限只防极端情况（例如一次性遍历全部物品）。
     private const int MaxEntries = 1024;
 
-    /// <summary>
-    /// 计算物品当前运行时状态的轻量指纹（零堆分配，仅遍历直接子物品与少数关键组件字段）。
-    /// </summary>
-    public static int ComputeFingerprint(Item? item)
+    // 非预览行仍依赖品质、容器内容等通用状态。远程组件的所有展示字段由快照比较。
+    private static int ComputeFingerprint(Item item)
     {
-        if (item == null || item.Removed) { return 0; }
-
         var hash = new HashCode();
         hash.Add((int)item.ConditionPercentage);
         hash.Add(item.Quality);
-
-        // 直接子物品（配件、弹匣、电池等）及其一层嵌套弹药：插拔或消耗变化都会改变指纹。
-        if (item.OwnInventory != null)
+        foreach (var child in item.ContainedItems)
         {
-            foreach (Item contained in item.ContainedItems)
+            if (child == null || child.Removed) { continue; }
+            hash.Add(child.ID);
+            hash.Add(child.Prefab.Identifier);
+            hash.Add((int)child.ConditionPercentage);
+            foreach (var nested in child.ContainedItems)
             {
-                if (contained == null || contained.Removed) { continue; }
-                hash.Add(contained.ID);
-                hash.Add(contained.Prefab?.Identifier ?? Identifier.Empty);
-                hash.Add((int)contained.ConditionPercentage);
-
-                if (contained.OwnInventory != null)
-                {
-                    foreach (Item nested in contained.ContainedItems)
-                    {
-                        if (nested == null || nested.Removed) { continue; }
-                        hash.Add(nested.Prefab?.Identifier ?? Identifier.Empty);
-                        break;
-                    }
-                }
+                if (nested == null || nested.Removed) { continue; }
+                hash.Add(nested.Prefab.Identifier);
+                break;
             }
-        }
-
-        // 关键运行时组件数值：覆盖模组脚本或 OnContained 动态修改武器/护甲字段的情形。
-        RangedWeapon? ranged = item.GetComponent<RangedWeapon>();
-        if (ranged != null)
-        {
-            hash.Add(MathF.Round(ranged.Spread, 2));
-            hash.Add(MathF.Round(ranged.UnskilledSpread, 2));
-            hash.Add(MathF.Round(ranged.Reload, 3));
-            hash.Add(MathF.Round(ranged.LaunchImpulse, 2));
-            hash.Add(MathF.Round(ranged.WeaponDamageModifier, 3));
-            hash.Add(MathF.Round(ranged.Penetration, 3));
         }
 
         Turret? turret = item.GetComponent<Turret>();
@@ -100,22 +62,25 @@ internal static class DescriptorCache
         return hash.ToHashCode();
     }
 
+    // 直接与上次生成提示时的快照比较，避免首次轮询吞掉已经发生的变更。
+    public static bool NeedsRefresh(Item item, bool modding)
+        => !instanceCache.TryGetValue(item, out var previous) ||
+           !previous.Matches(modding, ComputeFingerprint(item), RuntimeItemReader.Capture(item));
+
     public static ItemDescriptor? Get(Item item, bool modding)
     {
-        if (item?.Prefab == null) { return null; }
+        if (item?.Prefab == null || item.Removed) { return null; }
 
         int fingerprint = ComputeFingerprint(item);
-        if (instanceCache.TryGetValue(item, out CachedEntry? cached)
-            && cached.Modding == modding
-            && cached.Fingerprint == fingerprint)
+        var snapshot = RuntimeItemReader.Capture(item);
+        if (instanceCache.TryGetValue(item, out var cached) && cached.Matches(modding, fingerprint, snapshot))
         {
             return cached.Descriptor;
         }
 
-        ItemDescriptor? descriptor = DescriptorBuilder.Build(item, modding);
+        var descriptor = DescriptorBuilder.Build(item, modding, snapshot);
         if (descriptor == null) { return null; }
-
-        instanceCache.AddOrUpdate(item, new CachedEntry(modding, fingerprint, descriptor));
+        instanceCache.AddOrUpdate(item, new CachedEntry(modding, fingerprint, snapshot, descriptor));
         return descriptor;
     }
 
@@ -139,5 +104,6 @@ internal static class DescriptorCache
     {
         instanceCache = new ConditionalWeakTable<Item, CachedEntry>();
         prefabDescriptors.Clear();
+        RuntimeItemReader.Clear();
     }
 }

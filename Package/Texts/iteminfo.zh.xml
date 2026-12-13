@@ -2,12 +2,189 @@
 <infotexts language="Simplified Chinese" nowhitespace="true" translatedname="中文(简体)">
 
   <iteminfo.setting.enabled>显示物品详情</iteminfo.setting.enabled>
-  <iteminfo.setting.enabled.tooltip>在物品提示中追加隐藏属性与状态效果。</iteminfo.setting.enabled.tooltip>
+  <iteminfo.setting.enabled.tooltip>控制物品和医疗界面的追加提示。</iteminfo.setting.enabled.tooltip>
+  <iteminfo.setting.health>医疗状态详情</iteminfo.setting.health>
+  <iteminfo.setting.health.tooltip>悬停查看当前效果，按住情境命令键查看所有档位。</iteminfo.setting.health.tooltip>
+  <iteminfo.health.electricalskillbonus>电气技能</iteminfo.health.electricalskillbonus>
+  <iteminfo.health.helmskillbonus>掌舵技能</iteminfo.health.helmskillbonus>
+  <iteminfo.health.mechanicalskillbonus>机械技能</iteminfo.health.mechanicalskillbonus>
+  <iteminfo.health.medicalskillbonus>医疗技能</iteminfo.health.medicalskillbonus>
+  <iteminfo.health.weaponsskillbonus>武器技能</iteminfo.health.weaponsskillbonus>
+  <iteminfo.health.helmskilloverride>掌舵技能下限</iteminfo.health.helmskilloverride>
+  <iteminfo.health.medicalskilloverride>医疗技能下限</iteminfo.health.medicalskilloverride>
+  <iteminfo.health.weaponsskilloverride>武器技能下限</iteminfo.health.weaponsskilloverride>
+  <iteminfo.health.electricalskilloverride>电气技能下限</iteminfo.health.electricalskilloverride>
+  <iteminfo.health.mechanicalskilloverride>机械技能下限</iteminfo.health.mechanicalskilloverride>
+  <iteminfo.health.maximumhealthmultiplier>最大生命值</iteminfo.health.maximumhealthmultiplier>
+  <iteminfo.health.movementspeed>移动速度</iteminfo.health.movementspeed>
+  <iteminfo.health.walkingspeed>步行速度</iteminfo.health.walkingspeed>
+  <iteminfo.health.swimmingspeed>游泳速度</iteminfo.health.swimmingspeed>
+  <iteminfo.health.propulsionspeed>推进速度</iteminfo.health.propulsionspeed>
+  <iteminfo.health.buffdurationmultiplier>增益持续时间</iteminfo.health.buffdurationmultiplier>
+  <iteminfo.health.debuffdurationmultiplier>减益持续时间</iteminfo.health.debuffdurationmultiplier>
+  <iteminfo.health.medicalitemeffectivenessmultiplier>受到的医疗效果</iteminfo.health.medicalitemeffectivenessmultiplier>
+  <iteminfo.health.flowresistance>水流抗性</iteminfo.health.flowresistance>
+  <iteminfo.health.attackmultiplier>攻击伤害</iteminfo.health.attackmultiplier>
+  <iteminfo.health.teamattackmultiplier>团队攻击伤害</iteminfo.health.teamattackmultiplier>
+  <iteminfo.health.rangedattackspeed>远程攻击速度</iteminfo.health.rangedattackspeed>
+  <iteminfo.health.rangedattackmultiplier>远程攻击伤害</iteminfo.health.rangedattackmultiplier>
+  <iteminfo.health.turretattackspeed>炮塔攻击速度</iteminfo.health.turretattackspeed>
+  <iteminfo.health.turretpowercostreduction>炮塔耗电降低</iteminfo.health.turretpowercostreduction>
+  <iteminfo.health.turretchargespeed>炮塔充能速度</iteminfo.health.turretchargespeed>
+  <iteminfo.health.meleeattackspeed>近战攻击速度</iteminfo.health.meleeattackspeed>
+  <iteminfo.health.meleeattackmultiplier>近战攻击伤害</iteminfo.health.meleeattackmultiplier>
+  <iteminfo.health.rangedspreadreduction>远程散布降低</iteminfo.health.rangedspreadreduction>
+  <iteminfo.health.repairspeed>维修速度</iteminfo.health.repairspeed>
+  <iteminfo.health.mechanicalrepairspeed>机械维修速度</iteminfo.health.mechanicalrepairspeed>
+  <iteminfo.health.electricalrepairspeed>电气维修速度</iteminfo.health.electricalrepairspeed>
+  <iteminfo.health.deconstructorspeedmultiplier>拆解速度</iteminfo.health.deconstructorspeedmultiplier>
+  <iteminfo.health.repairtoolstructurerepairmultiplier>结构修复效率</iteminfo.health.repairtoolstructurerepairmultiplier>
+  <iteminfo.health.repairtoolstructuredamagemultiplier>结构破坏效率</iteminfo.health.repairtoolstructuredamagemultiplier>
+  <iteminfo.health.repairtooldeattachtimemultiplier>拆卸时间</iteminfo.health.repairtooldeattachtimemultiplier>
+  <iteminfo.health.maxrepairconditionmultipliermechanical>机械设备维修上限</iteminfo.health.maxrepairconditionmultipliermechanical>
+  <iteminfo.health.maxrepairconditionmultiplierelectrical>电气设备维修上限</iteminfo.health.maxrepairconditionmultiplierelectrical>
+  <iteminfo.health.increasefabricationquality>制造品质</iteminfo.health.increasefabricationquality>
+  <iteminfo.health.geneticmaterialrefinebonus>基因提纯加成</iteminfo.health.geneticmaterialrefinebonus>
+  <iteminfo.health.geneticmaterialtaintedprobabilityreductiononcombine>基因组合污染概率降低</iteminfo.health.geneticmaterialtaintedprobabilityreductiononcombine>
+  <iteminfo.health.skillgainspeed>技能成长速度</iteminfo.health.skillgainspeed>
+  <iteminfo.health.extralevelgain>技能升级额外等级</iteminfo.health.extralevelgain>
+  <iteminfo.health.helmskillgainspeed>掌舵技能成长</iteminfo.health.helmskillgainspeed>
+  <iteminfo.health.weaponsskillgainspeed>武器技能成长</iteminfo.health.weaponsskillgainspeed>
+  <iteminfo.health.medicalskillgainspeed>医疗技能成长</iteminfo.health.medicalskillgainspeed>
+  <iteminfo.health.electricalskillgainspeed>电气技能成长</iteminfo.health.electricalskillgainspeed>
+  <iteminfo.health.mechanicalskillgainspeed>机械技能成长</iteminfo.health.mechanicalskillgainspeed>
+  <iteminfo.health.medicalitemapplyingmultiplier>施用药物效果</iteminfo.health.medicalitemapplyingmultiplier>
+  <iteminfo.health.buffitemapplyingmultiplier>施加增益效果</iteminfo.health.buffitemapplyingmultiplier>
+  <iteminfo.health.poisonmultiplier>毒素效果</iteminfo.health.poisonmultiplier>
+  <iteminfo.health.tinkeringduration>改装持续时间</iteminfo.health.tinkeringduration>
+  <iteminfo.health.tinkeringstrength>改装强度</iteminfo.health.tinkeringstrength>
+  <iteminfo.health.tinkeringdamage>改装损伤</iteminfo.health.tinkeringdamage>
+  <iteminfo.health.reputationgainmultiplier>声望获取</iteminfo.health.reputationgainmultiplier>
+  <iteminfo.health.reputationlossmultiplier>声望损失</iteminfo.health.reputationlossmultiplier>
+  <iteminfo.health.missionmoneygainmultiplier>任务报酬</iteminfo.health.missionmoneygainmultiplier>
+  <iteminfo.health.experiencegainmultiplier>经验获取</iteminfo.health.experiencegainmultiplier>
+  <iteminfo.health.missionexperiencegainmultiplier>任务经验获取</iteminfo.health.missionexperiencegainmultiplier>
+  <iteminfo.health.extramissioncount>额外任务数</iteminfo.health.extramissioncount>
+  <iteminfo.health.extraspecialsalescount>额外特卖数</iteminfo.health.extraspecialsalescount>
+  <iteminfo.health.storesellmultiplier>出售价格</iteminfo.health.storesellmultiplier>
+  <iteminfo.health.storebuymultiplieraffiliated>友方商店购买价格</iteminfo.health.storebuymultiplieraffiliated>
+  <iteminfo.health.storebuymultiplier>购买价格</iteminfo.health.storebuymultiplier>
+  <iteminfo.health.shipyardbuymultiplieraffiliated>友方船厂购买价格</iteminfo.health.shipyardbuymultiplieraffiliated>
+  <iteminfo.health.shipyardbuymultiplier>船厂购买价格</iteminfo.health.shipyardbuymultiplier>
+  <iteminfo.health.maxattachablecount>附着数量上限</iteminfo.health.maxattachablecount>
+  <iteminfo.health.explosionradiusmultiplier>爆炸半径</iteminfo.health.explosionradiusmultiplier>
+  <iteminfo.health.explosiondamagemultiplier>爆炸伤害</iteminfo.health.explosiondamagemultiplier>
+  <iteminfo.health.fabricationspeed>制造速度</iteminfo.health.fabricationspeed>
+  <iteminfo.health.ballastfloradamagemultiplier>压载舱菌群伤害</iteminfo.health.ballastfloradamagemultiplier>
+  <iteminfo.health.holdbreathmultiplier>屏息时长</iteminfo.health.holdbreathmultiplier>
+  <iteminfo.health.apprenticeship>学徒资格</iteminfo.health.apprenticeship>
+  <iteminfo.health.cprboost>心肺复苏效果</iteminfo.health.cprboost>
+  <iteminfo.health.lockedtalents>锁定天赋</iteminfo.health.lockedtalents>
+  <iteminfo.health.hirecostmultiplier>雇佣费用</iteminfo.health.hirecostmultiplier>
+  <iteminfo.health.inventoryextrastacksize>额外堆叠数量</iteminfo.health.inventoryextrastacksize>
+  <iteminfo.health.soundrangemultiplier>声音传播距离</iteminfo.health.soundrangemultiplier>
+  <iteminfo.health.sightrangemultiplier>可见距离</iteminfo.health.sightrangemultiplier>
+  <iteminfo.health.dualwieldingpenaltyreduction>双持惩罚降低</iteminfo.health.dualwieldingpenaltyreduction>
+  <iteminfo.health.naturalmeleeattackmultiplier>天生近战伤害</iteminfo.health.naturalmeleeattackmultiplier>
+  <iteminfo.health.naturalrangedattackmultiplier>天生远程伤害</iteminfo.health.naturalrangedattackmultiplier>
+  <iteminfo.health.aimwobble>瞄准晃动</iteminfo.health.aimwobble>
+  <iteminfo.health.mustwalk>只能步行</iteminfo.health.mustwalk>
+  <iteminfo.health.immunetopressure>水压免疫</iteminfo.health.immunetopressure>
+  <iteminfo.health.ignoredbyenemyai>敌对生物忽略</iteminfo.health.ignoredbyenemyai>
+  <iteminfo.health.movenormallywhiledragging>拖拽时正常移动</iteminfo.health.movenormallywhiledragging>
+  <iteminfo.health.cantinker>可改装</iteminfo.health.cantinker>
+  <iteminfo.health.cantinkerfabricatorsanddeconstructors>可改装制造台与拆解台</iteminfo.health.cantinkerfabricatorsanddeconstructors>
+  <iteminfo.health.tinkeringpowersdevices>改装时供电</iteminfo.health.tinkeringpowersdevices>
+  <iteminfo.health.gainskillpastmaximum>技能可突破上限</iteminfo.health.gainskillpastmaximum>
+  <iteminfo.health.retainexperiencefornewcharacter>新角色保留经验</iteminfo.health.retainexperiencefornewcharacter>
+  <iteminfo.health.allowsecondorderedtarget>可指定第二个命令目标</iteminfo.health.allowsecondorderedtarget>
+  <iteminfo.health.alwaysstayconscious>始终清醒</iteminfo.health.alwaysstayconscious>
+  <iteminfo.health.cannotdietoafflictions>不会因伤病死亡</iteminfo.health.cannotdietoafflictions>
+  <iteminfo.health.current>当前</iteminfo.health.current>
+  <iteminfo.health.delay>延迟</iteminfo.health.delay>
+  <iteminfo.health.requires>需要</iteminfo.health.requires>
+  <iteminfo.health.and>且</iteminfo.health.and>
+  <iteminfo.health.or>或</iteminfo.health.or>
+  <iteminfo.health.speedmultiplier>速度倍率</iteminfo.health.speedmultiplier>
+  <iteminfo.health.healthmultiplier>生命倍率</iteminfo.health.healthmultiplier>
+  <iteminfo.health.ishuman>人类</iteminfo.health.ishuman>
+  <iteminfo.health.inwater>水中</iteminfo.health.inwater>
+  <iteminfo.health.healthpercentage>生命百分比</iteminfo.health.healthpercentage>
+  <iteminfo.health.worldhostility>世界敌意</iteminfo.health.worldhostility>
+  <iteminfo.health.hideface>面部遮挡</iteminfo.health.hideface>
+  <iteminfo.health.hasspecifiertag>特征标签</iteminfo.health.hasspecifiertag>
+  <iteminfo.health.effects>当前效果</iteminfo.health.effects>
+  <iteminfo.health.stages>各阶段效果</iteminfo.health.stages>
+  <iteminfo.health.periodic>周期效果</iteminfo.health.periodic>
+  <iteminfo.health.nodata>无可解析的数值</iteminfo.health.nodata>
+  <iteminfo.health.threshold>生效强度</iteminfo.health.threshold>
+  <iteminfo.health.change>基础强度变化</iteminfo.health.change>
+  <iteminfo.health.resistance>抗性</iteminfo.health.resistance>
+  <iteminfo.health.speed>移动速度倍率修正</iteminfo.health.speed>
+  <iteminfo.health.skills>全技能修正</iteminfo.health.skills>
+  <iteminfo.health.vitality>生命值影响</iteminfo.health.vitality>
+  <iteminfo.health.basevitality>基础生命值影响</iteminfo.health.basevitality>
+  <iteminfo.health.blur>视野模糊</iteminfo.health.blur>
+  <iteminfo.health.distort>画面扭曲</iteminfo.health.distort>
+  <iteminfo.health.radial>径向扭曲</iteminfo.health.radial>
+  <iteminfo.health.grain>画面噪点</iteminfo.health.grain>
+  <iteminfo.health.chromatic>色差</iteminfo.health.chromatic>
+  <iteminfo.health.convulse>抽搐强度</iteminfo.health.convulse>
+  <iteminfo.health.every>每</iteminfo.health.every>
+  <iteminfo.health.interval>间隔</iteminfo.health.interval>
+  <iteminfo.health.duration>持续</iteminfo.health.duration>
+  <iteminfo.health.inside>舱内</iteminfo.health.inside>
+  <iteminfo.health.outside>舱外</iteminfo.health.outside>
+  <iteminfo.health.scaled>按最大生命值缩放</iteminfo.health.scaled>
+  <iteminfo.health.onactive>持续生效</iteminfo.health.onactive>
+  <iteminfo.health.ondamaged>受伤时</iteminfo.health.ondamaged>
+  <iteminfo.health.ondeath>死亡时</iteminfo.health.ondeath>
+  <iteminfo.health.pressureprotection>抗压深度</iteminfo.health.pressureprotection>
+  <iteminfo.health.usehulloxygen>消耗舱内氧气</iteminfo.health.usehulloxygen>
+  <iteminfo.health.oxygen>氧气</iteminfo.health.oxygen>
+  <iteminfo.health.oxygenavailable>可用氧气</iteminfo.health.oxygenavailable>
+  <iteminfo.health.lowpassmultiplier>低通滤波倍率</iteminfo.health.lowpassmultiplier>
+  <iteminfo.health.obstructvision>视野受阻</iteminfo.health.obstructvision>
+  <iteminfo.health.indetectable>无法侦测</iteminfo.health.indetectable>
+  <iteminfo.health.head>头部</iteminfo.health.head>
+  <iteminfo.health.torso>躯干</iteminfo.health.torso>
+  <iteminfo.health.waist>腰部</iteminfo.health.waist>
+  <iteminfo.health.leftarm>左上臂</iteminfo.health.leftarm>
+  <iteminfo.health.rightarm>右上臂</iteminfo.health.rightarm>
+  <iteminfo.health.leftforearm>左前臂</iteminfo.health.leftforearm>
+  <iteminfo.health.rightforearm>右前臂</iteminfo.health.rightforearm>
+  <iteminfo.health.lefthand>左手</iteminfo.health.lefthand>
+  <iteminfo.health.righthand>右手</iteminfo.health.righthand>
+  <iteminfo.health.leftthigh>左大腿</iteminfo.health.leftthigh>
+  <iteminfo.health.rightthigh>右大腿</iteminfo.health.rightthigh>
+  <iteminfo.health.leftleg>左小腿</iteminfo.health.leftleg>
+  <iteminfo.health.rightleg>右小腿</iteminfo.health.rightleg>
+  <iteminfo.health.leftfoot>左脚</iteminfo.health.leftfoot>
+  <iteminfo.health.rightfoot>右脚</iteminfo.health.rightfoot>
   <iteminfo.setting.modding>模组信息</iteminfo.setting.modding>
   <iteminfo.setting.modding.tooltip>额外列出组件原始属性、标签与状态效果触发方式，供模组作者排查配置。</iteminfo.setting.modding.tooltip>
   <iteminfo.setting.deduplicate>隐藏重复行</iteminfo.setting.deduplicate>
   <iteminfo.setting.deduplicate.tooltip>跳过原版提示已经显示过的内容。</iteminfo.setting.deduplicate.tooltip>
 
+  <iteminfo.runtime.current>物品属性（标准预览）</iteminfo.runtime.current>
+  <iteminfo.runtime.base>基础</iteminfo.runtime.base>
+  <iteminfo.runtime.sources>属性修正</iteminfo.runtime.sources>
+  <iteminfo.runtime.extra>附加效果</iteminfo.runtime.extra>
+  <iteminfo.runtime.conditions>其他条件</iteminfo.runtime.conditions>
+  <iteminfo.runtime.instance>实例覆盖</iteminfo.runtime.instance>
+  <iteminfo.runtime.quality>品质</iteminfo.runtime.quality>
+  <iteminfo.runtime.stable>稳定效果</iteminfo.runtime.stable>
+  <iteminfo.runtime.thermal>热成像范围</iteminfo.runtime.thermal>
+  <iteminfo.runtime.zoom>缩放系数</iteminfo.runtime.zoom>
+  <iteminfo.runtime.zoomcap>缩放上限</iteminfo.runtime.zoomcap>
+  <iteminfo.runtime.crosshair>自定义准星</iteminfo.runtime.crosshair>
+  <iteminfo.runtime.crouch>蹲伏时</iteminfo.runtime.crouch>
+  <iteminfo.runtime.stand>站立时</iteminfo.runtime.stand>
+  <iteminfo.runtime.run>可跑动时</iteminfo.runtime.run>
+  <iteminfo.runtime.norun>无法跑动时</iteminfo.runtime.norun>
+  <iteminfo.runtime.idle>无交互</iteminfo.runtime.idle>
+  <iteminfo.runtime.condition>耐久</iteminfo.runtime.condition>
+  <iteminfo.runtime.configuration>配置预览</iteminfo.runtime.configuration>
   <iteminfo.section.effects>效果</iteminfo.section.effects>
   <iteminfo.section.basic>数据</iteminfo.section.basic>
   <iteminfo.section.ammo>弹药</iteminfo.section.ammo>
@@ -120,7 +297,7 @@
 
   <iteminfo.anyfabricator>制造台</iteminfo.anyfabricator>
   <iteminfo.separator>: </iteminfo.separator>
-  <iteminfo.morelines>(另有 [count] 项, 可用 iteminfo.dump 查看)</iteminfo.morelines>
+  <iteminfo.morelines>(另有 [count] 项未显示)</iteminfo.morelines>
   <iteminfo.value.yes>是</iteminfo.value.yes>
   <iteminfo.value.no>否</iteminfo.value.no>
 
