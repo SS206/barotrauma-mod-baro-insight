@@ -13,9 +13,9 @@
 
 部分截图使用了精神创伤（Neurotrauma CS）和问君模组的内容来展示兼容效果，两者均为可选模组。
 
-[GitHub 仓库](https://github.com/SS206/baro-mod-item-insight)
+[GitHub 仓库](https://github.com/SS206/barotrauma-mod-baro-insight)
 
-本模组的大部分代码都是我用AI vibe的，且没有仔细审核所有代码。
+本模组的大部分代码都是我用AI vibe的，没有仔细审核所有代码。但在实际多人模组服务器内测试过两个战役没有发现严重问题。
 
 欢迎在评论区或 GitHub Issues 反馈问题、提出建议，或告诉我你希望适配哪些模组。
 
@@ -32,8 +32,8 @@ Client-side only. No server installation required. Available in English and Simp
 
 Some screenshots show content from Neurotrauma CS and Wenjun (问君模组) to illustrate compatibility. Both mods are optional.
 
-[GitHub repository](https://github.com/SS206/baro-mod-item-insight)
+[GitHub repository](https://github.com/SS206/barotrauma-mod-baro-insight)
 
-I vibe-coded most of this mod with AI. I haven’t reviewed every line of code.
+I vibe-coded most of this mod with AI and haven’t carefully reviewed all of the code. However, I tested it on an actual modded multiplayer server over two campaigns and found no serious issues.
 
 Bug reports, suggestions and compatibility requests are welcome in the comments or on GitHub Issues.

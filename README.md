@@ -1,6 +1,6 @@
 # Baro Insight
 
-[Steam 创意工坊搜索](https://steamcommunity.com/workshop/browse/?appid=602960&searchtext=Baro+Insight) | [截图](docs/assets/) | [English](docs/WORKSHOP.md#english) | [问题反馈](https://github.com/SS206/baro-mod-item-insight/issues)
+[Steam 创意工坊搜索](https://steamcommunity.com/workshop/browse/?appid=602960&searchtext=Baro+Insight) | [GitHub 仓库](https://github.com/SS206/barotrauma-mod-baro-insight) | [截图](docs/assets/) | [English](docs/WORKSHOP.md#english) | [问题反馈](https://github.com/SS206/barotrauma-mod-baro-insight/issues)
 
 Baro Insight 是《潜渊症》（Barotrauma）的客户端模组，在原版悬浮提示中补充物品属性、配方和医疗状态的具体数值。支持简体中文和英文，服务器无需安装。
 
@@ -27,13 +27,13 @@ Baro Insight 是《潜渊症》（Barotrauma）的客户端模组，在原版悬
 
 ## 反馈 | Feedback
 
-本模组的大部分代码都是我用AI vibe的，且没有仔细审核所有代码。
+本模组的大部分代码都是我用AI vibe的，没有仔细审核所有代码。但在实际多人模组服务器内测试过两个战役没有发现严重问题。
 
-欢迎在 [GitHub Issues](https://github.com/SS206/baro-mod-item-insight/issues) 反馈问题、提出建议，或告诉我你希望适配哪些模组。
+欢迎在 [GitHub Issues](https://github.com/SS206/barotrauma-mod-baro-insight/issues) 反馈问题、提出建议，或告诉我你希望适配哪些模组。
 
-I vibe-coded most of this mod with AI. I haven’t reviewed every line of code.
+I vibe-coded most of this mod with AI and haven’t carefully reviewed all of the code. However, I tested it on a modded multiplayer server over two campaigns and found no serious issues.
 
-Bug reports, suggestions and requests for mod compatibility are welcome on [GitHub Issues](https://github.com/SS206/baro-mod-item-insight/issues).
+Bug reports, suggestions and requests for mod compatibility are welcome on [GitHub Issues](https://github.com/SS206/barotrauma-mod-baro-insight/issues).
 
 ## 许可
 

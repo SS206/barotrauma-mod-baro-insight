@@ -17,6 +17,12 @@
 *.nupkg
 *.snupkg
 
+# Local-only PowerShell maintenance tools
+/build-and-package.ps1
+/export-workshop.ps1
+/test-health.ps1
+/test-runtime.ps1
+
 # 调试与测试产物
 ItemInsight-dump.txt
 BaroInsight-dump.txt
