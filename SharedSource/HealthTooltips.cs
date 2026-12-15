@@ -103,7 +103,7 @@ internal static class HealthTooltips
                 expanded = shift;
                 resolution = screen;
                 descriptionHeight = description.TextSize.Y;
-                string rich = Render(AfflictionEffectExtractor.Build(health, a, shift), shift);
+                string rich = Render(AfflictionEffectExtractor.Build(health, a, shift), a.Prefab, shift);
                 if (rich.Length == 0) { Restore(); return; }
                 if (changed || rich != previous) { Layout(rich); }
                 previous = rich;
@@ -176,18 +176,21 @@ internal static class HealthTooltips
         }
     }
 
-    private static string Render(ItemDescriptor descriptor, bool expanded)
+    private static string Render(ItemDescriptor descriptor, AfflictionPrefab prefab, bool expanded)
     {
-        if (descriptor.IsEmpty) { return ""; }
         var result = new StringBuilder();
-        if (expanded) { Header(AfflictionEffectExtractor.T("stages")); }
-        foreach (var section in descriptor.Sections)
+        if (!descriptor.IsEmpty)
         {
-            if (section.IsEmpty && !expanded) { continue; }
-            Header(section.Title);
-            if (section.IsEmpty) { result.Append("\n  ").Append(AfflictionEffectExtractor.T("nodata")); }
-            foreach (var line in section.Lines) { result.Append('\n').Append(line.ToRichText()); }
+            if (expanded) { Header(AfflictionEffectExtractor.T("stages")); }
+            foreach (var section in descriptor.Sections)
+            {
+                if (section.IsEmpty && !expanded) { continue; }
+                Header(section.Title);
+                if (section.IsEmpty) { result.Append("\n  ").Append(AfflictionEffectExtractor.T("nodata")); }
+                foreach (var line in section.Lines) { result.Append('\n').Append(line.ToRichText()); }
+            }
         }
+        AppendModSource(result, prefab);
         return result.ToString();
 
         void Header(string title)
@@ -196,5 +199,14 @@ internal static class HealthTooltips
             result.Append("‖color:").Append(BaroInsightStyle.HeaderColor).Append("‖-- ")
                 .Append(Localization.StripRichText(title)).Append(" --‖end‖");
         }
+    }
+
+    private static void AppendModSource(StringBuilder result, AfflictionPrefab prefab)
+    {
+        ContentPackage? package = prefab.ContentPackage;
+        if (package == null || package == GameMain.VanillaContent) { return; }
+        if (result.Length > 0) { result.Append('\n'); }
+        result.Append("‖color:").Append(package.GetAccentColor().ToStringHex()).Append("‖")
+            .Append(Localization.StripRichText(package.Name)).Append("‖color:end‖");
     }
 }
