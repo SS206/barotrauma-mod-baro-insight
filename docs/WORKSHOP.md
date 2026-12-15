@@ -18,7 +18,7 @@ English title | Baro Insight - Enhanced Tooltips
 
 [GitHub 仓库](https://github.com/SS206/barotrauma-mod-baro-insight)
 
-本模组的大部分代码都是我用AI vibe的，没有仔细审核所有代码。但在实际多人模组服务器内测试过两个战役没有发现严重问题。
+本模组的大部分代码都是我用AI vibe的，没有仔细审核所有代码。但在实际多人模组服务器测试过两个战役没有发现严重问题。
 
 欢迎在评论区或 GitHub Issues 反馈问题、提出建议，或告诉我你希望适配哪些模组。
 
