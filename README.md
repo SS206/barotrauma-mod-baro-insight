@@ -1,6 +1,6 @@
 # Baro Insight
 
-[Steam 创意工坊搜索](https://steamcommunity.com/workshop/browse/?appid=602960&searchtext=Baro+Insight) | [GitHub 仓库](https://github.com/SS206/barotrauma-mod-baro-insight) | [截图](docs/assets/) | [English](docs/WORKSHOP.md#english) | [问题反馈](https://github.com/SS206/barotrauma-mod-baro-insight/issues)
+[Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3856623839) | [GitHub 仓库](https://github.com/SS206/barotrauma-mod-baro-insight) | [截图](docs/assets/) | [English](docs/WORKSHOP.md#english) | [问题反馈](https://github.com/SS206/barotrauma-mod-baro-insight/issues)
 
 Baro Insight 是《潜渊症》（Barotrauma）的客户端模组，在原版悬浮提示中补充物品属性、配方和医疗状态的具体数值。支持简体中文和英文，服务器无需安装。
 
@@ -19,6 +19,8 @@ Baro Insight 是《潜渊症》（Barotrauma）的客户端模组，在原版悬
 
 **精神创伤（Neurotrauma CS）** 有单独适配。检测到该模组后，Baro Insight 会通过内置效果表补充部分医疗物品的使用条件、成功效果和失败后果。例如，悬停在手术刀上可以查看切开所需的条件，以及操作失败可能造成的出血和撕裂伤。[查看游戏截图](docs/assets/06-neurotrauma.png)
 
+部分截图使用了精神创伤（Neurotrauma CS）和问君TSM的内容来展示兼容效果。
+
 ## 技术概览
 
 插件使用 C# 和 .NET 8，通过游戏原生插件接口运行。物品栏优先读取实际物品的组件和装填状态，商店与制作台则读取物品原型和 XML 配置。当前值反映物品自身、品质和配件的贡献，不计入角色技能、天赋或状态加成。
@@ -27,7 +29,7 @@ Baro Insight 是《潜渊症》（Barotrauma）的客户端模组，在原版悬
 
 ## 反馈 | Feedback
 
-本模组的大部分代码都是我用AI vibe的，没有仔细审核所有代码。但在实际多人模组服务器内测试过两个战役没有发现严重问题。
+本模组的大部分代码都是我用AI vibe的，没有仔细审核所有代码。但在实际多人模组服务器测试过两个战役没有发现严重问题。
 
 欢迎在 [GitHub Issues](https://github.com/SS206/barotrauma-mod-baro-insight/issues) 反馈问题、提出建议，或告诉我你希望适配哪些模组。
 

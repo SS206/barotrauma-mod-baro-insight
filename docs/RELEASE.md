@@ -1,6 +1,6 @@
-# Baro Insight · 创意工坊发布
+# Baro Insight 创意工坊发布
 
-工坊标题为 **Baro Insight - Enhanced Tooltips**，中文名为 **渊深洞察**。游戏内容包名为 **Baro Insight**。从旧版升级时请先停用旧包，避免两个版本同时加载。
+英文工坊标题为 **Baro Insight - Enhanced Tooltips**，简体中文工坊标题为 **Baro Insight - Enhanced Tooltips 增强提示**。游戏内容包名为 **Baro Insight**。从旧版升级时请先停用旧包，避免两个版本同时加载。
 
 ## 同步介绍
 
@@ -22,7 +22,7 @@ pwsh -NoProfile -File ./export-workshop.ps1 -Language en
 | 用途 | 文件 |
 | --- | --- |
 | 封面 | [Baro Insight](assets/workshop-cover.png) |
-| 01 | [问君模组 · 当前属性与基础值](assets/01-live-stats.png) |
+| 01 | [问君 TSM · 当前属性与基础值](assets/01-live-stats.png) |
 | 02 | [品质修正、制造配方、拆解产物与需求](assets/02-quality-crafting.png) |
 | 03 | [商店 · 服装防护部位](assets/03-store.png) |
 | 04 | [制作台 · 护甲防御数值与防护部位](assets/04-fabricator.png) |
@@ -32,6 +32,6 @@ pwsh -NoProfile -File ./export-workshop.ps1 -Language en
 | 08 | [麻痹 · 减益、条件与周期效果](assets/08-affliction.png) |
 | 09 | [锤头鲨母皇基因 · 持续治疗](assets/09-genes.png) |
 | 10 | [展开全部强度阶段](assets/10-stages.png) |
-| 11 | [问君模组 · 修正来源与附加效果](assets/11-attachments.png) |
+| 11 | [问君 TSM · 修正来源与附加效果](assets/11-attachments.png) |
 
-截图来自游戏实机，部分包含精神创伤和问君模组的内容。封面中央的热成像眼镜来自《潜渊症》原版物品图标。游戏与相关模组素材的权利归各自权利人所有。
+截图来自游戏实机，部分包含精神创伤和问君TSM的内容。封面中央的热成像眼镜来自《潜渊症》原版物品图标。游戏与相关模组素材的权利归各自权利人所有。

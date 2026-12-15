@@ -1,5 +1,8 @@
 # Baro Insight - Enhanced Tooltips
 
+English title | Baro Insight - Enhanced Tooltips
+简体中文标题 | Baro Insight - Enhanced Tooltips 增强提示
+
 ## 简体中文
 
 **渊深洞察（Baro Insight）** 让你在物品栏和医疗界面直接查看物品属性、配方和状态效果。将鼠标悬停在感兴趣的条目上，按住 **Shift** 查看更多详情。
@@ -11,7 +14,7 @@
 
 纯客户端模组，服务器无需安装。提供简体中文和英文界面。
 
-部分截图使用了精神创伤（Neurotrauma CS）和问君模组的内容来展示兼容效果，两者均为可选模组。
+部分截图使用了精神创伤（Neurotrauma CS）和问君TSM的内容来展示兼容效果。
 
 [GitHub 仓库](https://github.com/SS206/barotrauma-mod-baro-insight)
 
@@ -30,10 +33,10 @@
 
 Client-side only. No server installation required. Available in English and Simplified Chinese.
 
-Some screenshots show content from Neurotrauma CS and Wenjun (问君模组) to illustrate compatibility. Both mods are optional.
+Some screenshots show content from Neurotrauma CS and TSM (问君) to illustrate compatibility.
 
 [GitHub repository](https://github.com/SS206/barotrauma-mod-baro-insight)
 
-I vibe-coded most of this mod with AI and haven’t carefully reviewed all of the code. However, I tested it on an actual modded multiplayer server over two campaigns and found no serious issues.
+I vibe-coded most of this mod with AI and haven’t carefully reviewed all of the code. However, I tested it on a modded multiplayer server over two campaigns and found no serious issues.
 
 Bug reports, suggestions and compatibility requests are welcome in the comments or on GitHub Issues.
